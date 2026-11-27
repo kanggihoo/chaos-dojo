@@ -7,8 +7,8 @@ chaos-lab은 YAML로 정한 부하·장애 조건을 매번 새 Docker 환경에
 - repeat 하나는 7단계다. measured 부하가 도는 도중 정해진 시각에 장애를 넣고 뺀다.[](source:runner-repeat)
 - 결과는 판정 4개와 원시 기록으로 `results/<run-id>/`에 남는다. 실패하거나 중단된 run도 지우지 않는다.[](source:status)
 
-@answer scope="현재 코드: 커밋 2065d36 · 실측: api-slow run 2개(naive 2c0c93, timeout 8def62)의 repeat 1 · 두 run은 재현 빌드 이전 기록이라 앱 이미지 동일성은 증명되지 않음"
-@meta locale=ko repo_url=https://github.com/kanggihoo/chaos-dojo repo_revision=2065d36a332c769d11617f86cd418af3c565308d
+@answer scope="현재 코드: 커밋 ed7135a · 실측: api-slow run 2개(naive 2c0c93, timeout 8def62)의 repeat 1 · 두 run은 재현 빌드 이전 기록이라 앱 이미지 동일성은 증명되지 않음"
+@meta locale=ko repo_url=https://github.com/kanggihoo/chaos-dojo repo_revision=ed7135a6314e2d8dbc28bdc1f5ee92f4ffcf24b5
 @source adr-0001 title="ADR 0001: problem은 데이터, Compose는 생성" path=docs/adr/0001-problems-as-data-generated-compose.md
 @source status title="진행 현황 STATUS.md" path=docs/STATUS.md
 @source glossary title="용어 GLOSSARY.md" path=GLOSSARY.md
@@ -24,9 +24,9 @@ chaos-lab은 YAML로 정한 부하·장애 조건을 매번 새 Docker 환경에
 @source runner-warmup title="Repeat.warmup: 경계와 초기화" path=chaos/runner.py lines=851:870
 @source runner-fault title="Repeat.fault_schedule: 장애 적용·해제" path=chaos/runner.py lines=926:959
 @source runner-k6 title="Repeat.k6_config: cohort와 probe" path=chaos/runner.py lines=773:798
-@source orders-controller title="OrdersController.create" path=problems/external-api/app/src/main/java/lab/chaos/orders/OrdersController.java lines=48:104
-@source lookup-find title="Lookup.find와 실패 분류" path=problems/external-api/app/src/main/java/lab/chaos/orders/Lookup.java lines=80:121
-@source lookup-deadline title="Lookup.DeadlineFactory: 300 ms 뒤 호출 취소" path=problems/external-api/app/src/main/java/lab/chaos/orders/Lookup.java lines=136:156
+@source orders-controller title="OrdersController.create" path=problems/external-api/app/src/main/java/orders/OrdersController.java lines=48:104
+@source lookup-find title="HttpLookup.find와 실패 분류" path=problems/external-api/app/src/main/java/orders/HttpLookup.java lines=72:104
+@source lookup-deadline title="Deadline: 300 ms 뒤 호출 취소" path=problems/external-api/app/src/main/java/orders/Deadline.java lines=8:41
 @source verdict-latency title="verdict.latency_summary: k6 timeout(1050) 분류" path=chaos/verdict.py lines=32:44
 @source verdict-invariants title="verdict.invariants: ambiguous 판정" path=chaos/verdict.py lines=95:151
 @source repeat-naive title="repeat.json (naive repeat 1)" path=results/20261031-004309-external-api-api-slow-naive-2c0c93/repeats/1/repeat.json
@@ -83,9 +83,63 @@ scenario와 impl은 부모·자식이 아니라 같은 problem 아래의 두 선
 | api-slow (t0+40~80 s, lookup +2,000 ms) | run {good:5회 완주} | run {good:5회 완주} |
 | api-down (t0+40~80 s, lookup 차단) | run | run |
 
-## 실행 중에는 무엇이 무엇과 연결되나? {#topology}
+새 장애 상황을 만들 때는 추가 대상에 따라 `problems/` 아래에 아래 파일만 만든다.
 
-@architecture id=runtime-topology title="repeat 하나의 컨테이너 연결"
+| 추가 대상 | 만드는 파일 |
+| --- | --- |
+| 새 scenario | `problems/<problem>/scenarios/<id>/scenario.yaml`, `README.md` |
+| 새 impl | `problems/<problem>/impls/<id>/impl.yaml`, `README.md`, `PROVENANCE.md` + `app/` 대응 부품·`Impls.java` |
+| 새 problem | `problems/<id>/problem.yaml`, `openapi.yaml`, `schema.sql`, `stubs/`, `k6/`, `app/`, `README.md` |
+
+`schemas/` 안의 `.json` 파일은 하네스 입력 4종과 실행 결과 2종의 형식을 검증한다.
+
+| 스키마 파일 | 담당 |
+| --- | --- |
+| `contract.schema.json` | 루트 `chaos-contract.yaml` (반복 수·고정 이미지·자원 예산 등 공통 상수) |
+| `problem.schema.json` | `problem.yaml` (업무 계약·의존성·SLO·불변 조건) |
+| `scenario.schema.json` | `scenario.yaml` (부하·장애 시점/종류·단계 timeout) |
+| `impl.schema.json` | `impl.yaml` (앱 이미지·포트·환경 변수·추가 의존성) |
+| `run.schema.json` | `results/<run-id>/run.json` (run 집계·신원·종료 코드) |
+| `repeat.schema.json` | `repeats/N/repeat.json` (repeat별 단계·판정 4종) |
+
+## 새 시나리오를 만들 때 어떤 절차로 진행하나? {#add-scenario}
+
+@workflow id=add-scenario-flow title="새 시나리오 추가 워크플로"
+| role frontend | 입력 확인 |
+| role backend | 작성 · 검증 |
+| role security | 계약 게이트 |
+| role database | 실행 · 기록 |
+| lane prep | 1. 설계와 계약 확인 |
+| lane author | 2. 파일 작성 |
+| lane verify | 3. 검증과 실행 |
+| w-scope | 장애 증상 정의 | frontend | prep |
+| w-gate | 현 계약 지원? | security | prep |
+| w-spec | spec 수정 승인 | security | prep |
+| w-yaml | scenario.yaml 작성 | backend | author |
+| w-doc | README 2곳 작성 | backend | author |
+| w-test | pytest 전 조합 검증 | backend | verify |
+| w-run | chaos run 실행 | database | verify |
+| w-scope > w-gate | |
+| w-gate > w-spec | 아니오 | security |
+| w-spec > w-yaml | 승인 후 | |
+| w-gate > w-yaml | 예 | emphasis |
+| w-yaml > w-doc | |
+| w-doc > w-test | |
+| w-test > w-run | 통과 | emphasis |
+
+@steps id=add-scenario-steps
+| st-scope | 장애 증상 정의 | 어떤 의존성에 어떤 장애(`latency`·`down`)를 언제 넣고 뺄지, 부하(`rate`)와 구간 길이를 정한다. | add-scenario-flow | w-scope |
+| st-gate | 현 계약 지원? | 현재 `contract_version: 1`이 지원하는 장애 종류(`latency`, `down`)와 의존성(`postgres`, `http-fake`) 범위 안인지 확인한다. | add-scenario-flow | w-gate |
+| st-spec | spec 수정 승인 | 지원 범위를 넘으면 코드를 쓰기 전에 `decisions.md`와 `spec.md`를 먼저 고치고 사용자 승인을 받는다. | add-scenario-flow | w-spec |
+| st-yaml | scenario.yaml 작성 | `problems/<problem>/scenarios/<id>/scenario.yaml`에 `workload`, `faults`, `phase_timeouts_s`를 작성한다. `apply_at_s < remove_at_s <= measured_s`를 지킨다. | add-scenario-flow | w-yaml |
+| st-doc | README 2곳 작성 | `docs/templates/scenario-README.md`로 시나리오 `README.md`를 쓰고 안내 주석을 지운 뒤, 상위 `problems/<problem>/README.md`의 장애 범주와 꼬리 질문 목차에 링크한다. | add-scenario-flow | w-doc |
+| st-test | pytest 전 조합 검증 | `uv run pytest tests/test_validate.py`로 스키마·YAML 규칙·자산 경로·장애 대상·시점을 Docker 없이 1초 안에 검증한다. | add-scenario-flow | w-test |
+| st-run | chaos run 실행 | `uv run chaos run <problem>/<scenario> --impl <impl>`로 5회 repeat를 돌리고, Codex 검토 후 `results/`와 함께 마무리한다. | add-scenario-flow | w-run |
+
+## 전체 시스템 아키텍처는 어떻게 연결되나? {#topology}
+
+@architecture id=runtime-topology title="chaos-lab 전체 시스템 아키텍처"
+| inputs | YAML · schemas/ | external |
 | cli | chaos CLI (호스트) | backend |
 | k6 | k6 부하 생성기 | frontend |
 | app | 주문 API | backend |
@@ -94,23 +148,28 @@ scenario와 impl은 부모·자식이 아니라 같은 problem 아래의 두 선
 | wm | WireMock 상품 API | external |
 | alloy | Alloy 수집기 | messagebus |
 | lgtm | Grafana LGTM | cloud |
+| out | results/ · report.html | database |
+| inputs > cli | 검증 · Compose 생성 | |
 | cli > k6 | 부하 시작 | |
 | k6 > app | POST /orders | emphasis |
-| app > toxi | lookup·DB | emphasis |
+| app > toxi | lookup · DB | emphasis |
 | toxi > wm | :20001 | |
 | toxi > pg | :20000 | |
 | cli > toxi | 장애 주입 | security |
 | cli > pg | DB 스냅샷 | dashed |
-| app > alloy | 지표·trace | dashed |
+| app > alloy | 지표 · trace | dashed |
 | k6 > alloy | 부하 지표 | dashed |
 | alloy > lgtm | 저장 | dashed |
+| cli > out | 판정 · 리포트 | emphasis |
 
 @steps id=topology-steps
+| s-inputs | YAML · schemas/ | problem·scenario·impl YAML과 JSON Schema를 읽어 실행 전 입력을 검증한다. | runtime-topology | inputs |
+| s-cli | chaos CLI (호스트) | repeat마다 Compose를 생성해 띄우고, `docker exec … /toxiproxy-cli`로 지연 toxic을 넣거나 프록시를 toggle한다. Toxiproxy API는 컨테이너 loopback에만 열려 있어 앱과 k6는 닿지 못한다. | runtime-topology | cli |
 | s-k6 | k6 부하 생성기 | 초당 50건씩 `POST /orders`를 보낸다. 요청마다 `X-Request-Id`와 cohort 헤더를 달고, 요청별 결과를 JSON 한 줄로 남긴다. | runtime-topology | k6 |
 | s-app | 주문 API | 상품 가격·재고를 lookup으로 묻고, 성공하면 orders에 INSERT한다. 두 impl은 같은 이미지이고 환경 변수만 다르다. | runtime-topology | app |
 | s-toxi | Toxiproxy | 앱과 의존성 사이의 TCP 프록시다. 앱은 DB와 상품 API를 `toxiproxy:20000`, `toxiproxy:20001`로 안다. | runtime-topology | toxi |
-| s-cli | chaos CLI (호스트) | `docker exec … /toxiproxy-cli`로 지연 toxic을 넣거나 프록시를 toggle한다. Toxiproxy API는 컨테이너 loopback에만 열려 있어 앱과 k6는 닿지 못한다. | runtime-topology | cli |
 | s-alloy | Alloy 수집기 | 앱의 `/actuator/prometheus`를 1 s마다 스크레이프하고, k6 remote-write와 앱 trace를 받아 LGTM에 넘긴다. | runtime-topology | alloy |
+| s-out | results/ · report.html | k6 기록·DB 스냅샷·지표를 모아 판정 4종과 비교 리포트를 저장한다. | runtime-topology | out |
 
 | 도구 | 이 실험에서 맡은 역할 |
 | --- | --- |
@@ -133,6 +192,10 @@ scenario와 impl은 부모·자식이 아니라 같은 problem 아래의 두 선
 @code source=compose-generated language=yaml
 
 ## `chaos run` 한 번은 어떤 순서와 시간으로 진행되나? {#timeline}
+
+```bash title="실제 장애 실험 실행 명령"
+uv run chaos run external-api/api-slow --impl naive
+```
 
 @steps id=run-steps
 | v | 검증 | `validate.py`가 YAML을 스키마로 검사한다. 실패하면 아무것도 만들지 않고 exit 2. |
@@ -194,7 +257,7 @@ scenario와 impl은 부모·자식이 아니라 같은 problem 아래의 두 선
 +  SERVICE_NAME: orders-timeout
 ```
 
-`IMPL=timeout`이면 `Lookup`이 `DeadlineFactory`를 쓴다. 이 factory는 요청을 만들 때 300 ms 뒤 취소 예약을 건다. 그래서 연결 풀 대기, 연결, 응답 대기를 합친 전체 호출이 300 ms를 넘지 못한다.[](source:lookup-find)
+`IMPL=timeout`이면 `Impls`가 `HttpLookup`을 `Deadline`으로 감싼다. 이 클래스는 요청을 만들 때 300 ms 뒤 취소 예약을 건다. 그래서 연결 풀 대기, 연결, 응답 대기를 합친 전체 호출이 300 ms를 넘지 못한다.[](source:lookup-find)
 
 @code source=lookup-deadline language=java
 

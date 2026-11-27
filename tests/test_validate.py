@@ -36,6 +36,27 @@ def test_valid_closure_passes(repo):
     assert spec["prices"]["p-001"] == 1500
 
 
+def _all_closures():
+    out = []
+    for pdir in sorted((ROOT / "problems").iterdir()):
+        if not (pdir / "problem.yaml").is_file():
+            continue
+        sroot, iroot = pdir / "scenarios", pdir / "impls"
+        scenarios = sorted(d.name for d in sroot.iterdir() if (d / "scenario.yaml").is_file()) if sroot.is_dir() else []
+        impls = sorted(d.name for d in iroot.iterdir() if (d / "impl.yaml").is_file()) if iroot.is_dir() else []
+        for s in scenarios:
+            for i in impls:
+                out.append((f"{pdir.name}/{s}", i))
+    return out
+
+
+@pytest.mark.parametrize("target,impl_id", _all_closures(), ids=[f"{t}@{i}" for t, i in _all_closures()])
+def test_all_committed_closures_valid(target, impl_id):
+    """Every committed problem/scenario/impl combination passes pre-run validation."""
+    spec = validate(ROOT, target, impl_id)
+    assert spec["impl"]["id"] == impl_id
+
+
 CASES = [
     # (description, mutation, argv, expected reason)
     ("unknown problem", None, ["nope/api-slow", "--impl", "naive"], "unknown problem"),
