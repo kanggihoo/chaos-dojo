@@ -758,7 +758,11 @@ class Repeat:
                     except ValueError:
                         continue
                     if s.get("Name", "").startswith(names):
-                        self.stats.append({"t": now(), "name": s["Name"], "cpu": float(s["CPUPerc"].rstrip("%") or 0),
+                        try:
+                            cpu = float(str(s.get("CPUPerc", "")).rstrip("%") or 0)
+                        except ValueError:
+                            continue
+                        self.stats.append({"t": now(), "name": s["Name"], "cpu": cpu,
                                            "mem": s.get("MemUsage")})
         threading.Thread(target=read, daemon=True).start()
 
