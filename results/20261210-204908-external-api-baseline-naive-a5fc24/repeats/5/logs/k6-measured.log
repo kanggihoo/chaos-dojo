@@ -1,0 +1,24 @@
+ Container chaos-cc2c32-r5-k6-run-08ecbbd1581b Creating 
+ Container chaos-cc2c32-r5-k6-run-08ecbbd1581b Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=2.78ms med=3.6ms  p(99)=164.3ms  max=445.94ms
+      { expected_response:true }...: min=2.78ms med=3.6ms  p(99)=164.3ms  max=445.94ms
+    http_req_failed................: 0.00%  0 out of 6001
+    http_reqs......................: 6001   50.005976/s
+
+    EXECUTION
+    iteration_duration.............: min=3.18ms med=4.35ms p(99)=165.17ms max=447.02ms
+    iterations.....................: 6001   50.005976/s
+    vus............................: 1      min=0         max=7  
+    vus_max........................: 900    min=900       max=900
+
+    NETWORK
+    data_received..................: 1.6 MB 14 kB/s
+    data_sent......................: 1.4 MB 12 kB/s
+
+
+

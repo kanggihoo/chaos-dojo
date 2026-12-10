@@ -1,0 +1,24 @@
+ Container chaos-89c7ee-r1-k6-run-d5a06bc3dd6d Creating 
+ Container chaos-89c7ee-r1-k6-run-d5a06bc3dd6d Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=2.81ms med=4.15ms p(99)=301.78ms max=393.77ms
+      { expected_response:true }...: min=2.81ms med=3.73ms p(99)=178.1ms  max=300.89ms
+    http_req_failed................: 33.62% 2020 out of 6007
+    http_reqs......................: 6007   50.055789/s
+
+    EXECUTION
+    iteration_duration.............: min=3.24ms med=4.99ms p(99)=302.59ms max=5.99s   
+    iterations.....................: 6002   50.014124/s
+    vus............................: 0      min=0            max=15 
+    vus_max........................: 901    min=901          max=901
+
+    NETWORK
+    data_received..................: 1.8 MB 15 kB/s
+    data_sent......................: 1.4 MB 12 kB/s
+
+
+

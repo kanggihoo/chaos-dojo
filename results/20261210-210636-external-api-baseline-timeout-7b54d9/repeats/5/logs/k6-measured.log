@@ -1,0 +1,24 @@
+ Container chaos-34a667-r5-k6-run-02c5d1ffa5b5 Creating 
+ Container chaos-34a667-r5-k6-run-02c5d1ffa5b5 Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=2.83ms med=3.64ms p(99)=112.35ms max=302.08ms
+      { expected_response:true }...: min=2.83ms med=3.64ms p(99)=93.32ms  max=292.35ms
+    http_req_failed................: 0.19%  12 out of 6001
+    http_reqs......................: 6001   50.006079/s
+
+    EXECUTION
+    iteration_duration.............: min=3.25ms med=4.39ms p(99)=113.34ms max=303.18ms
+    iterations.....................: 6001   50.006079/s
+    vus............................: 1      min=0          max=14 
+    vus_max........................: 900    min=900        max=900
+
+    NETWORK
+    data_received..................: 1.6 MB 14 kB/s
+    data_sent......................: 1.4 MB 12 kB/s
+
+
+

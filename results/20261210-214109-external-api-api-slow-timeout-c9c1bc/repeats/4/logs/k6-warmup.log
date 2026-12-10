@@ -1,0 +1,24 @@
+ Container chaos-89c7ee-r4-k6-run-496877c0b9a5 Creating 
+ Container chaos-89c7ee-r4-k6-run-496877c0b9a5 Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=4.29ms med=245.95ms p(99)=373.17ms max=492.98ms
+      { expected_response:true }...: min=4.29ms med=106.9ms  p(99)=291.97ms max=309.26ms
+    http_req_failed................: 43.63% 655 out of 1501
+    http_reqs......................: 1501   49.622001/s
+
+    EXECUTION
+    iteration_duration.............: min=4.89ms med=246.96ms p(99)=374ms    max=494.1ms 
+    iterations.....................: 1501   49.622001/s
+    vus............................: 6      min=3           max=18 
+    vus_max........................: 900    min=900         max=900
+
+    NETWORK
+    data_received..................: 447 kB 15 kB/s
+    data_sent......................: 350 kB 12 kB/s
+
+
+

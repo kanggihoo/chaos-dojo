@@ -1,0 +1,24 @@
+ Container chaos-8b831a-r4-k6-run-4184b90521ef Creating 
+ Container chaos-8b831a-r4-k6-run-4184b90521ef Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=726.74µs med=3.29ms p(99)=95.21ms max=253.61ms
+      { expected_response:true }...: min=2.63ms   med=3.57ms p(99)=113.3ms max=253.61ms
+    http_req_failed................: 33.31% 2001 out of 6006
+    http_reqs......................: 6006   50.0491/s
+
+    EXECUTION
+    iteration_duration.............: min=1.17ms   med=4.02ms p(99)=95.95ms max=6s      
+    iterations.....................: 6001   50.007434/s
+    vus............................: 1      min=0            max=5  
+    vus_max........................: 901    min=901          max=901
+
+    NETWORK
+    data_received..................: 2.1 MB 17 kB/s
+    data_sent......................: 1.4 MB 12 kB/s
+
+
+

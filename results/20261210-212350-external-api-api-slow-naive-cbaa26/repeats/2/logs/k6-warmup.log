@@ -1,0 +1,24 @@
+ Container chaos-a6d768-r2-k6-run-f32e8d5c26ae Creating 
+ Container chaos-a6d768-r2-k6-run-f32e8d5c26ae Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=4.6ms  med=247.61ms p(99)=3.24s max=6.02s
+      { expected_response:true }...: min=4.6ms  med=247.61ms p(99)=3.24s max=6.02s
+    http_req_failed................: 0.00%  0 out of 1501
+    http_reqs......................: 1501   49.757068/s
+
+    EXECUTION
+    iteration_duration.............: min=5.07ms med=248.76ms p(99)=3.24s max=6.02s
+    iterations.....................: 1501   49.757068/s
+    vus............................: 3      min=2         max=122
+    vus_max........................: 900    min=900       max=900
+
+    NETWORK
+    data_received..................: 410 kB 14 kB/s
+    data_sent......................: 350 kB 12 kB/s
+
+
+

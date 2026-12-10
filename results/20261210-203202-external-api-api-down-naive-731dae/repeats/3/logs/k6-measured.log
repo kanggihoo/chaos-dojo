@@ -1,0 +1,24 @@
+ Container chaos-8b831a-r3-k6-run-5008b1ddf7fe Creating 
+ Container chaos-8b831a-r3-k6-run-5008b1ddf7fe Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=681.55µs med=3.26ms p(99)=76.45ms max=255.56ms
+      { expected_response:true }...: min=2.68ms   med=3.52ms p(99)=95.46ms max=255.56ms
+    http_req_failed................: 33.31% 2001 out of 6007
+    http_reqs......................: 6007   50.055907/s
+
+    EXECUTION
+    iteration_duration.............: min=1.08ms   med=3.98ms p(99)=77.32ms max=6s      
+    iterations.....................: 6002   50.014243/s
+    vus............................: 0      min=0            max=2  
+    vus_max........................: 901    min=901          max=901
+
+    NETWORK
+    data_received..................: 2.1 MB 17 kB/s
+    data_sent......................: 1.4 MB 12 kB/s
+
+
+

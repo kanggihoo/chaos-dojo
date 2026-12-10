@@ -1,0 +1,24 @@
+ Container chaos-a6d768-r1-k6-run-aab64b7f95ae Creating 
+ Container chaos-a6d768-r1-k6-run-aab64b7f95ae Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=4.42ms med=1.01s p(99)=3.42s max=4.81s
+      { expected_response:true }...: min=4.42ms med=1.01s p(99)=3.42s max=4.81s
+    http_req_failed................: 0.00%  0 out of 1501
+    http_reqs......................: 1501   50.013088/s
+
+    EXECUTION
+    iteration_duration.............: min=4.94ms med=1.01s p(99)=3.43s max=4.81s
+    iterations.....................: 1501   50.013088/s
+    vus............................: 5      min=3         max=133
+    vus_max........................: 900    min=900       max=900
+
+    NETWORK
+    data_received..................: 410 kB 14 kB/s
+    data_sent......................: 350 kB 12 kB/s
+
+
+

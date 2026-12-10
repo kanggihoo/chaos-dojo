@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "n": 4,
+  "verdicts": {
+    "completion": {
+      "value": "complete",
+      "reasons": []
+    },
+    "validity": {
+      "value": "valid",
+      "reasons": []
+    },
+    "correctness": {
+      "value": "pass",
+      "reasons": []
+    },
+    "slo": {
+      "budget_ms": 500,
+      "threshold": 0.99,
+      "value": "met",
+      "reasons": [],
+      "in_budget_ratio": 0.9916680553241126,
+      "issued": 6001,
+      "status_201": 6001,
+      "in_budget_201": 5951,
+      "k6_timeouts": 0,
+      "client_errors": 0,
+      "cut_off": 0,
+      "p99_201_ms": 447.0,
+      "p50_201_ms": 5.0,
+      "segments": {}
+    }
+  },
+  "recovery": {
+    "applicable": false,
+    "reason": "scenario has no fault"
+  },
+  "phases": [
+    {
+      "name": "prepare",
+      "timeout_s": 300,
+      "start": "2026-12-10T21:00:11.528Z",
+      "end": "2026-12-10T21:00:39.410Z"
+    },
+    {
+      "name": "warmup",
+      "timeout_s": 60,
+      "start": "2026-12-10T21:00:39.410Z",
+      "end": "2026-12-10T21:01:11.454Z"
+    },
+    {
+      "name": "measured",
+      "timeout_s": 160,
+      "start": "2026-12-10T21:01:11.454Z",
+      "end": "2026-12-10T21:03:12.117Z"
+    },
+    {
+      "name": "recovery",
+      "timeout_s": 70,
+      "start": "2026-12-10T21:03:12.117Z",
+      "not_applicable": "not applicable: scenario has no fault",
+      "end": "2026-12-10T21:03:12.317Z"
+    },
+    {
+      "name": "convergence",
+      "timeout_s": null,
+      "start": "2026-12-10T21:03:12.317Z",
+      "not_applicable": "not applicable: the problem declares no convergence check",
+      "end": "2026-12-10T21:03:12.317Z"
+    },
+    {
+      "name": "collect",
+      "timeout_s": 180,
+      "start": "2026-12-10T21:03:12.317Z",
+      "end": "2026-12-10T21:03:23.427Z"
+    },
+    {
+      "name": "cleanup",
+      "timeout_s": 120,
+      "start": "2026-12-10T21:03:23.427Z",
+      "end": "2026-12-10T21:03:24.631Z"
+    }
+  ],
+  "warmup_policy": "fixed",
+  "t0_ms": 1796936472047.6,
+  "measured_end_ms": 1796936592109.8032,
+  "boundary_ms": 1796936471454.195,
+  "faults": [],
+  "values": {
+    "in_budget_ratio": 0.9916680553241126,
+    "p99_201_ms": 447.0,
+    "p50_201_ms": 5.0,
+    "time_to_recovery_ms": null,
+    "ambiguous": 0,
+    "violations": 0
+  },
+  "observability_usage": {
+    "lgtm": {
+      "cpu_mean_pct": 7.1,
+      "cpu_max_pct": 122.16
+    },
+    "alloy": {
+      "cpu_mean_pct": 0.81,
+      "cpu_max_pct": 3.92
+    }
+  },
+  "compose_sha256": "e90e0beb2295b81704a3598dd31be6c719235a119b9e2a271ff25a5be67e140b",
+  "clock_start": {
+    "offset_ms": 12.4,
+    "rtt_ms": 40.8
+  },
+  "scrape_targets": [
+    {
+      "job": "prometheus.scrape.app",
+      "network": "chaos-cc2c32-run",
+      "port": 8081,
+      "path": "/actuator/prometheus"
+    }
+  ],
+  "topology": {
+    "toxiproxy_version": "2.12.0",
+    "api_listen": "127.0.0.1:8474",
+    "proxies": {
+      "db": {
+        "name": "db",
+        "listen": "[::]:20000",
+        "upstream": "db:5432",
+        "enabled": true,
+        "toxics": 0
+      },
+      "lookup": {
+        "name": "lookup",
+        "listen": "[::]:20001",
+        "upstream": "lookup:8080",
+        "enabled": true,
+        "toxics": 0
+      }
+    },
+    "api_isolation": {
+      "probed": [
+        "toxiproxy",
+        "172.19.0.2",
+        "172.20.0.3"
+      ],
+      "port": 8474,
+      "control_ok": {
+        "app": true,
+        "k6": true
+      },
+      "reachable": []
+    }
+  },
+  "app": {
+    "image_id": "sha256:1d2091c8a04f445cc65ac2446f184c3a2704c8769d49d153bf4bb202198f84b3",
+    "resolved": {
+      "chaos.impl": "naive",
+      "chaos.lookup.response-timeout-ms": "10000",
+      "chaos.lookup.deadline-ms": "0",
+      "chaos.lookup.connect-timeout-ms": "1000",
+      "chaos.lookup.pool-max": "50",
+      "chaos.lookup.acquire-timeout-ms": "2000",
+      "server.tomcat.threads.max": "50",
+      "server.tomcat.accept-count": "100",
+      "server.tomcat.max-connections": "200",
+      "spring.datasource.hikari.maximum-pool-size": "10",
+      "spring.datasource.hikari.connection-timeout": "5000",
+      "spring.threads.virtual.enabled": "false",
+      "management.server.port": "8081",
+      "chaos.management.threads": "4",
+      "management.tracing.sampling.probability": "1.0",
+      "management.otlp.metrics.export.enabled": "false",
+      "java.version": "21.0.13",
+      "tomcat.version": "11.0.27.0",
+      "actual.business.max-threads": 50,
+      "actual.business.accept-count": 100,
+      "actual.business.max-connections": 200
+    }
+  },
+  "clock_end": {
+    "offset_ms": 14.0,
+    "rtt_ms": 38.1
+  },
+  "log_truncation": {},
+  "cohorts": {
+    "warmup": 1501,
+    "measured": 6001,
+    "probe": 0
+  },
+  "latency": {
+    "issued": 6001,
+    "status_201": 6001,
+    "in_budget_201": 5951,
+    "k6_timeouts": 0,
+    "client_errors": 0,
+    "cut_off": 0,
+    "p99_201_ms": 447.0,
+    "p50_201_ms": 5.0
+  }
+}

@@ -1,0 +1,24 @@
+ Container chaos-a6d768-r4-k6-run-38df98495d72 Creating 
+ Container chaos-a6d768-r4-k6-run-38df98495d72 Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=4.37ms med=704.47ms p(99)=2.64s max=3.52s
+      { expected_response:true }...: min=4.37ms med=704.47ms p(99)=2.64s max=3.52s
+    http_req_failed................: 0.00%  0 out of 1501
+    http_reqs......................: 1501   49.758657/s
+
+    EXECUTION
+    iteration_duration.............: min=5.05ms med=705.95ms p(99)=2.64s max=3.52s
+    iterations.....................: 1501   49.758657/s
+    vus............................: 2      min=2         max=86 
+    vus_max........................: 900    min=900       max=900
+
+    NETWORK
+    data_received..................: 410 kB 14 kB/s
+    data_sent......................: 350 kB 12 kB/s
+
+
+

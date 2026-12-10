@@ -1,0 +1,24 @@
+ Container chaos-89c7ee-r4-k6-run-85e75ad2140b Creating 
+ Container chaos-89c7ee-r4-k6-run-85e75ad2140b Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=2.78ms med=4.46ms p(99)=301.71ms max=371.29ms
+      { expected_response:true }...: min=2.78ms med=3.76ms p(99)=165.92ms max=296.66ms
+    http_req_failed................: 34.08% 2048 out of 6008
+    http_reqs......................: 6008   50.064149/s
+
+    EXECUTION
+    iteration_duration.............: min=3.21ms med=5.4ms  p(99)=302.59ms max=7s      
+    iterations.....................: 6002   50.014151/s
+    vus............................: 0      min=0            max=15 
+    vus_max........................: 901    min=901          max=901
+
+    NETWORK
+    data_received..................: 1.8 MB 15 kB/s
+    data_sent......................: 1.4 MB 12 kB/s
+
+
+

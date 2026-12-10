@@ -1,0 +1,96 @@
+{
+    "metrics": {
+        "http_req_duration{expected_response:true}": {
+            "p(99)": 447.136239,
+            "max": 1016.605795,
+            "min": 2.759511,
+            "med": 3.935134
+        },
+        "iterations": {
+            "count": 6001,
+            "rate": 50.00630798493156
+        },
+        "http_req_waiting": {
+            "med": 3.765539,
+            "p(99)": 446.94841,
+            "max": 1016.396765,
+            "min": 2.667735
+        },
+        "vus": {
+            "value": 0,
+            "min": 0,
+            "max": 18
+        },
+        "http_req_sending": {
+            "min": 0.027663,
+            "med": 0.059865,
+            "p(99)": 0.143606,
+            "max": 0.2868
+        },
+        "http_req_tls_handshaking": {
+            "min": 0,
+            "med": 0,
+            "p(99)": 0,
+            "max": 0
+        },
+        "http_req_receiving": {
+            "min": 0.024477,
+            "med": 0.093059,
+            "p(99)": 0.18765,
+            "max": 0.639526
+        },
+        "http_req_failed": {
+            "fails": 6001,
+            "passes": 0,
+            "value": 0
+        },
+        "http_req_duration": {
+            "min": 2.759511,
+            "med": 3.935134,
+            "p(99)": 447.136239,
+            "max": 1016.605795
+        },
+        "http_reqs": {
+            "count": 6001,
+            "rate": 50.00630798493156
+        },
+        "http_req_connecting": {
+            "max": 0.676598,
+            "min": 0.101655,
+            "med": 0.199532,
+            "p(99)": 0.446857
+        },
+        "data_received": {
+            "count": 1642922,
+            "rate": 13690.462177507035
+        },
+        "http_req_blocked": {
+            "min": 0.142633,
+            "med": 0.278073,
+            "p(99)": 0.577036,
+            "max": 0.810173
+        },
+        "iteration_duration": {
+            "p(99)": 448.035273,
+            "max": 1017.427181,
+            "min": 3.216366,
+            "med": 4.717294
+        },
+        "vus_max": {
+            "max": 900,
+            "value": 900,
+            "min": 900
+        },
+        "data_sent": {
+            "count": 1410820,
+            "rate": 11756.357179020353
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {}
+    }
+}

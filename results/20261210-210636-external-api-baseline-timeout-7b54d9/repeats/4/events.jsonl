@@ -1,0 +1,22 @@
+{"seq": 1, "kind": "phase-start", "at": "2026-12-10T21:17:26.191Z", "phase": "prepare", "timeout_s": 300}
+{"seq": 2, "kind": "first-scrape-ok", "at": "2026-12-10T21:17:47.734Z"}
+{"seq": 3, "kind": "phase-end", "at": "2026-12-10T21:17:52.666Z", "phase": "prepare"}
+{"seq": 4, "kind": "phase-start", "at": "2026-12-10T21:17:52.666Z", "phase": "warmup", "timeout_s": 60}
+{"seq": 5, "kind": "quiescence", "at": "2026-12-10T21:18:24.699Z", "cohorts": ["warmup"], "ok": true}
+{"seq": 6, "kind": "orders-cleared", "at": "2026-12-10T21:18:24.710Z"}
+{"seq": 7, "kind": "journal-cleared", "at": "2026-12-10T21:18:24.714Z"}
+{"seq": 8, "kind": "boundary", "at": "2026-12-10T21:18:24.714Z", "at_ms": 1796937504714.3293}
+{"seq": 9, "kind": "phase-end", "at": "2026-12-10T21:18:24.714Z", "phase": "warmup"}
+{"seq": 10, "kind": "phase-start", "at": "2026-12-10T21:18:24.714Z", "phase": "measured", "timeout_s": 160}
+{"seq": 11, "kind": "t0", "at": "2026-12-10T21:18:25.315Z", "engine_ms": 1796937505307, "host_ms": 1796937505293.7}
+{"seq": 12, "kind": "measured-end", "at": "2026-12-10T21:20:25.329Z", "host_ms": 1796937625323.2656}
+{"seq": 13, "kind": "phase-end", "at": "2026-12-10T21:20:25.329Z", "phase": "measured"}
+{"seq": 14, "kind": "phase-start", "at": "2026-12-10T21:20:25.329Z", "phase": "recovery", "timeout_s": 70}
+{"seq": 15, "kind": "phase-end", "at": "2026-12-10T21:20:25.730Z", "phase": "recovery"}
+{"seq": 16, "kind": "phase-start", "at": "2026-12-10T21:20:25.730Z", "phase": "convergence", "timeout_s": null}
+{"seq": 17, "kind": "phase-end", "at": "2026-12-10T21:20:25.730Z", "phase": "convergence"}
+{"seq": 18, "kind": "phase-start", "at": "2026-12-10T21:20:25.730Z", "phase": "collect", "timeout_s": 180}
+{"seq": 19, "kind": "phase-end", "at": "2026-12-10T21:20:34.733Z", "phase": "collect"}
+{"seq": 20, "kind": "phase-start", "at": "2026-12-10T21:20:34.733Z", "phase": "cleanup", "timeout_s": 120}
+{"seq": 21, "kind": "cleanup", "at": "2026-12-10T21:20:35.929Z", "left": []}
+{"seq": 22, "kind": "phase-end", "at": "2026-12-10T21:20:35.929Z", "phase": "cleanup"}

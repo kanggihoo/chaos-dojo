@@ -1,0 +1,24 @@
+ Container chaos-cc2c32-r3-k6-run-fe3d8e79990f Creating 
+ Container chaos-cc2c32-r3-k6-run-fe3d8e79990f Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=2.72ms med=3.58ms p(99)=98.94ms max=297.33ms
+      { expected_response:true }...: min=2.72ms med=3.58ms p(99)=98.94ms max=297.33ms
+    http_req_failed................: 0.00%  0 out of 6001
+    http_reqs......................: 6001   50.005969/s
+
+    EXECUTION
+    iteration_duration.............: min=3.15ms med=4.32ms p(99)=99.74ms max=298.03ms
+    iterations.....................: 6001   50.005969/s
+    vus............................: 0      min=0         max=8  
+    vus_max........................: 900    min=900       max=900
+
+    NETWORK
+    data_received..................: 1.6 MB 14 kB/s
+    data_sent......................: 1.4 MB 12 kB/s
+
+
+

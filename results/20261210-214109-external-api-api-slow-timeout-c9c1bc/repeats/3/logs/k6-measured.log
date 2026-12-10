@@ -1,0 +1,24 @@
+ Container chaos-89c7ee-r3-k6-run-e1ead255f7a3 Creating 
+ Container chaos-89c7ee-r3-k6-run-e1ead255f7a3 Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=2.92ms med=4.32ms p(99)=301.85ms max=380.82ms
+      { expected_response:true }...: min=2.92ms med=3.76ms p(99)=178.31ms max=355.15ms
+    http_req_failed................: 33.34% 2003 out of 6006
+    http_reqs......................: 6006   50.049471/s
+
+    EXECUTION
+    iteration_duration.............: min=3.38ms med=5.17ms p(99)=302.75ms max=6s      
+    iterations.....................: 6001   50.007805/s
+    vus............................: 0      min=0            max=16 
+    vus_max........................: 901    min=901          max=901
+
+    NETWORK
+    data_received..................: 1.8 MB 15 kB/s
+    data_sent......................: 1.4 MB 12 kB/s
+
+
+

@@ -1,0 +1,24 @@
+ Container chaos-a6d768-r5-k6-run-4e408fdfaa18 Creating 
+ Container chaos-a6d768-r5-k6-run-4e408fdfaa18 Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=4.07ms med=167.07ms p(99)=1.94s max=4.08s
+      { expected_response:true }...: min=4.07ms med=167.07ms p(99)=1.94s max=4.08s
+    http_req_failed................: 0.00%  0 out of 1501
+    http_reqs......................: 1501   49.754116/s
+
+    EXECUTION
+    iteration_duration.............: min=4.59ms med=168.01ms p(99)=1.94s max=4.08s
+    iterations.....................: 1501   49.754116/s
+    vus............................: 2      min=1         max=63 
+    vus_max........................: 900    min=900       max=900
+
+    NETWORK
+    data_received..................: 410 kB 14 kB/s
+    data_sent......................: 350 kB 12 kB/s
+
+
+

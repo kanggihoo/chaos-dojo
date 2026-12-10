@@ -1,0 +1,21 @@
+{
+  "invariants": [
+    "one-order-per-success",
+    "payload-matches",
+    "no-order-on-failure",
+    "price-matches-stub",
+    "no-foreign-order",
+    "recovers"
+  ],
+  "result": "pass",
+  "violations": [],
+  "ambiguous": [],
+  "recovery": {
+    "applicable": true,
+    "recovered": true,
+    "removed_at": 1796939659572.4927,
+    "time_to_recovery_ms": 1807.107421875,
+    "probes_counted": 6
+  },
+  "rollbacks_recorded": []
+}

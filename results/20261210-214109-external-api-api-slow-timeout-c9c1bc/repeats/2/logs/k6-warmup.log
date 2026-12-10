@@ -1,0 +1,24 @@
+ Container chaos-89c7ee-r2-k6-run-7cd5c5449914 Creating 
+ Container chaos-89c7ee-r2-k6-run-7cd5c5449914 Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=4.22ms med=195.71ms p(99)=361.57ms max=472.12ms
+      { expected_response:true }...: min=4.22ms med=96.17ms  p(99)=296.32ms max=305.05ms
+    http_req_failed................: 39.13% 587 out of 1500
+    http_reqs......................: 1500   49.971351/s
+
+    EXECUTION
+    iteration_duration.............: min=4.81ms med=196.39ms p(99)=362.41ms max=473.26ms
+    iterations.....................: 1500   49.971351/s
+    vus............................: 4      min=2           max=18 
+    vus_max........................: 900    min=900         max=900
+
+    NETWORK
+    data_received..................: 443 kB 15 kB/s
+    data_sent......................: 350 kB 12 kB/s
+
+
+

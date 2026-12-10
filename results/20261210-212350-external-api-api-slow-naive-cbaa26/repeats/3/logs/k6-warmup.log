@@ -1,0 +1,24 @@
+ Container chaos-a6d768-r3-k6-run-d8e562699045 Creating 
+ Container chaos-a6d768-r3-k6-run-d8e562699045 Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=4.15ms med=329.53ms p(99)=2.85s max=3.75s
+      { expected_response:true }...: min=4.15ms med=329.53ms p(99)=2.85s max=3.75s
+    http_req_failed................: 0.00%  0 out of 1501
+    http_reqs......................: 1501   49.813456/s
+
+    EXECUTION
+    iteration_duration.............: min=4.75ms med=330.65ms p(99)=2.85s max=3.75s
+    iterations.....................: 1501   49.813456/s
+    vus............................: 3      min=1         max=103
+    vus_max........................: 900    min=900       max=900
+
+    NETWORK
+    data_received..................: 410 kB 14 kB/s
+    data_sent......................: 350 kB 12 kB/s
+
+
+
