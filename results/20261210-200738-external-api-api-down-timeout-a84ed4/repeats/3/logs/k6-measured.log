@@ -1,0 +1,24 @@
+ Container chaos-ae2a0c-r3-k6-run-0dab13376ae0 Creating 
+ Container chaos-ae2a0c-r3-k6-run-0dab13376ae0 Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=733.82µs med=3.26ms p(99)=199.77ms max=303.79ms
+      { expected_response:true }...: min=2.6ms    med=3.58ms p(99)=200.9ms  max=303.79ms
+    http_req_failed................: 33.63% 2020 out of 6006
+    http_reqs......................: 6006   50.049175/s
+
+    EXECUTION
+    iteration_duration.............: min=1.1ms    med=4ms    p(99)=201.73ms max=6s      
+    iterations.....................: 6001   50.007509/s
+    vus............................: 0      min=0            max=5  
+    vus_max........................: 901    min=901          max=901
+
+    NETWORK
+    data_received..................: 2.1 MB 17 kB/s
+    data_sent......................: 1.4 MB 12 kB/s
+
+
+

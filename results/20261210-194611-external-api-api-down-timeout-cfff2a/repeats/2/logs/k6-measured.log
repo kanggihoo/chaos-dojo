@@ -1,0 +1,25 @@
+ Container chaos-1ac37e-r2-k6-run-89f50ba5a971 Creating 
+ Container chaos-1ac37e-r2-k6-run-89f50ba5a971 Created 
+failed to handle the end-of-test summary
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=705.2µs med=3.38ms p(99)=50.99ms max=128.81ms
+      { expected_response:true }...: min=2.57ms  med=3.64ms p(99)=51.88ms max=128.81ms
+    http_req_failed................: 33.31% 2001 out of 6006
+    http_reqs......................: 6006   50.049138/s
+
+    EXECUTION
+    iteration_duration.............: min=1.08ms  med=4.04ms p(99)=51.85ms max=6s      
+    iterations.....................: 6001   50.007473/s
+    vus............................: 0      min=0            max=3  
+    vus_max........................: 901    min=901          max=901
+
+    NETWORK
+    data_received..................: 2.1 MB 17 kB/s
+    data_sent......................: 1.4 MB 12 kB/s
+
+
+

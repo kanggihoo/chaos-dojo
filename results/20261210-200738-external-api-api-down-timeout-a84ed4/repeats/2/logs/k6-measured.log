@@ -1,0 +1,24 @@
+ Container chaos-ae2a0c-r2-k6-run-36101474284b Creating 
+ Container chaos-ae2a0c-r2-k6-run-36101474284b Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=816.26µs med=3.45ms p(99)=60.47ms max=301.97ms
+      { expected_response:true }...: min=2.89ms   med=3.66ms p(99)=79.11ms max=300.52ms
+    http_req_failed................: 33.33% 2002 out of 6006
+    http_reqs......................: 6006   50.049359/s
+
+    EXECUTION
+    iteration_duration.............: min=1.26ms   med=4.17ms p(99)=61.35ms max=6s      
+    iterations.....................: 6001   50.007693/s
+    vus............................: 0      min=0            max=10 
+    vus_max........................: 901    min=901          max=901
+
+    NETWORK
+    data_received..................: 2.1 MB 17 kB/s
+    data_sent......................: 1.4 MB 12 kB/s
+
+
+

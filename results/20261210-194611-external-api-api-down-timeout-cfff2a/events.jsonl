@@ -1,0 +1,4 @@
+{"seq": 1, "kind": "images-start", "at": "2026-12-10T19:46:11.308Z"}
+{"seq": 2, "kind": "images-ready", "at": "2026-12-10T19:48:26.093Z", "duration_ms": 134785}
+{"seq": 3, "kind": "obs-start", "at": "2026-12-10T19:48:26.095Z"}
+{"seq": 4, "kind": "obs-ready", "at": "2026-12-10T19:48:31.949Z"}

@@ -1,0 +1,24 @@
+ Container chaos-ae2a0c-r5-k6-run-8d0a75d8b74b Creating 
+ Container chaos-ae2a0c-r5-k6-run-8d0a75d8b74b Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=797.16µs med=3.29ms p(99)=59.24ms max=159.08ms
+      { expected_response:true }...: min=2.41ms   med=3.54ms p(99)=77.21ms max=159.08ms
+    http_req_failed................: 33.31% 2001 out of 6007
+    http_reqs......................: 6007   50.055982/s
+
+    EXECUTION
+    iteration_duration.............: min=1.31ms   med=4.02ms p(99)=60.23ms max=6s      
+    iterations.....................: 6002   50.014317/s
+    vus............................: 0      min=0            max=2  
+    vus_max........................: 901    min=901          max=901
+
+    NETWORK
+    data_received..................: 2.1 MB 17 kB/s
+    data_sent......................: 1.4 MB 12 kB/s
+
+
+

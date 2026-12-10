@@ -1,0 +1,24 @@
+ Container chaos-ae2a0c-r5-k6-run-c71536c4e1a7 Creating 
+ Container chaos-ae2a0c-r5-k6-run-c71536c4e1a7 Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=3.99ms med=196.75ms p(99)=339.16ms max=405.18ms
+      { expected_response:true }...: min=3.99ms med=75.28ms  p(99)=295.74ms max=337.51ms
+    http_req_failed................: 42.90% 644 out of 1501
+    http_reqs......................: 1501   49.840435/s
+
+    EXECUTION
+    iteration_duration.............: min=4.57ms med=197.38ms p(99)=339.95ms max=406.02ms
+    iterations.....................: 1501   49.840435/s
+    vus............................: 5      min=4           max=17 
+    vus_max........................: 900    min=900         max=900
+
+    NETWORK
+    data_received..................: 446 kB 15 kB/s
+    data_sent......................: 350 kB 12 kB/s
+
+
+

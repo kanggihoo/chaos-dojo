@@ -1,0 +1,11 @@
+{"seq": 1, "kind": "phase-start", "at": "2026-12-10T19:54:49.796Z", "phase": "prepare", "timeout_s": 300}
+{"seq": 2, "kind": "first-scrape-ok", "at": "2026-12-10T19:55:12.789Z"}
+{"seq": 3, "kind": "phase-end", "at": "2026-12-10T19:55:17.778Z", "phase": "prepare"}
+{"seq": 4, "kind": "phase-start", "at": "2026-12-10T19:55:17.778Z", "phase": "warmup", "timeout_s": 60}
+{"seq": 5, "kind": "quiescence", "at": "2026-12-10T19:55:49.809Z", "cohorts": ["warmup"], "ok": true}
+{"seq": 6, "kind": "orders-cleared", "at": "2026-12-10T19:55:49.819Z"}
+{"seq": 7, "kind": "journal-cleared", "at": "2026-12-10T19:55:49.823Z"}
+{"seq": 8, "kind": "boundary", "at": "2026-12-10T19:55:49.823Z", "at_ms": 1796932549823.3804}
+{"seq": 9, "kind": "phase-end", "at": "2026-12-10T19:55:49.823Z", "phase": "warmup"}
+{"seq": 10, "kind": "phase-start", "at": "2026-12-10T19:55:49.823Z", "phase": "measured", "timeout_s": 160}
+{"seq": 11, "kind": "t0", "at": "2026-12-10T19:55:50.391Z", "engine_ms": 1796932550384, "host_ms": 1796932550370.2}

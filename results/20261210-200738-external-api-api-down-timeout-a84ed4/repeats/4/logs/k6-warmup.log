@@ -1,0 +1,24 @@
+ Container chaos-ae2a0c-r4-k6-run-6e5b4679fc39 Creating 
+ Container chaos-ae2a0c-r4-k6-run-6e5b4679fc39 Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=4.71ms med=301.9ms  p(99)=358.08ms max=395.83ms
+      { expected_response:true }...: min=4.71ms med=99.95ms  p(99)=296.03ms max=322.17ms
+    http_req_failed................: 75.88% 1139 out of 1501
+    http_reqs......................: 1501   49.954176/s
+
+    EXECUTION
+    iteration_duration.............: min=5.25ms med=302.68ms p(99)=359.28ms max=396.8ms 
+    iterations.....................: 1501   49.954176/s
+    vus............................: 7      min=4            max=19 
+    vus_max........................: 900    min=900          max=900
+
+    NETWORK
+    data_received..................: 475 kB 16 kB/s
+    data_sent......................: 350 kB 12 kB/s
+
+
+

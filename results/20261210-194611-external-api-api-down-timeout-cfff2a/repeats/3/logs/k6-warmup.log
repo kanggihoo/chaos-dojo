@@ -1,0 +1,25 @@
+ Container chaos-1ac37e-r3-k6-run-705fe4cdbd09 Creating 
+ Container chaos-1ac37e-r3-k6-run-705fe4cdbd09 Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=4.53ms med=301.89ms p(99)=364.98ms max=516.17ms
+      { expected_response:true }...: min=4.53ms med=106.24ms p(99)=295.66ms max=306.6ms 
+    http_req_failed................: 69.46% 1042 out of 1500
+    http_reqs......................: 1500   49.688569/s
+
+    EXECUTION
+    iteration_duration.............: min=5.22ms med=302.7ms  p(99)=366ms    max=517.29ms
+    iterations.....................: 1500   49.688569/s
+    vus............................: 10     min=4            max=18 
+    vus_max........................: 900    min=900          max=900
+
+    NETWORK
+    data_received..................: 469 kB 16 kB/s
+    data_sent......................: 350 kB 12 kB/s
+
+
+
+failed to handle the end-of-test summary

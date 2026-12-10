@@ -1,0 +1,24 @@
+ Container chaos-ae2a0c-r1-k6-run-7318cea73225 Creating 
+ Container chaos-ae2a0c-r1-k6-run-7318cea73225 Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=797.76µs med=3.29ms p(99)=88.44ms max=302.27ms
+      { expected_response:true }...: min=2.62ms   med=3.56ms p(99)=89.16ms max=289.76ms
+    http_req_failed................: 33.54% 2015 out of 6007
+    http_reqs......................: 6007   50.056171/s
+
+    EXECUTION
+    iteration_duration.............: min=1.29ms   med=4.01ms p(99)=89.42ms max=6s      
+    iterations.....................: 6002   50.014506/s
+    vus............................: 0      min=0            max=14 
+    vus_max........................: 901    min=901          max=901
+
+    NETWORK
+    data_received..................: 2.1 MB 17 kB/s
+    data_sent......................: 1.4 MB 12 kB/s
+
+
+
