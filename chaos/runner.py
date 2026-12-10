@@ -564,6 +564,7 @@ class Run:
     def run_repeat(self, n):
         rd = self.dir / "repeats" / str(n)
         (rd / "k6").mkdir(parents=True)
+        (rd / "k6").chmod(0o777)
         (rd / "metrics").mkdir()
         (rd / "logs").mkdir()
         rp = Repeat(self, n, rd)
