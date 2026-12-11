@@ -1,0 +1,15 @@
+schema_version: 1
+target_run_ids: []
+executive_summary: empty targets must fail
+key_findings:
+  - title: t
+    evidence: e
+    explanation: x
+impl_tradeoffs:
+  - impl: naive
+    strength: s
+    weakness: w
+    when_to_use: u
+follow_up_answers: []
+limitations_and_next:
+  - next

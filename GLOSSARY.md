@@ -52,3 +52,13 @@ _사용하지 않는 표현_: phantom order
 **Time-to-recovery**:
 장애를 해제한 시점부터, 정해진 응답 시간 한도 안에 성공하는 요청이 연속해서 나타나기 시작한 시점까지 걸린 시간.
 _사용하지 않는 표현_: MTTR
+
+## 리포트
+
+**Report data**:
+저장된 **Run** 결과에서 결정론적으로 추출·정규화한 리포트 입력 데이터. 배경 설정, 집계 지표, 시계열을 담는다.
+_사용하지 않는 표현_: raw report, dashboard payload
+
+**Analysis**:
+**Report data**를 근거로 사람이나 LLM이 고정된 슬롯에 작성하는 해석 문서. 수치나 판정을 바꾸지 않고 지정된 **Run** 묶음에만 결합된다.
+_사용하지 않는 표현_: commentary, AI report, summary note

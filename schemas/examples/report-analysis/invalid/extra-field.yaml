@@ -1,0 +1,17 @@
+schema_version: 1
+target_run_ids:
+  - 20261210-224419-external-api-api-slow-naive-8dc18c
+executive_summary: extra numeric override must be rejected
+key_findings:
+  - title: t
+    evidence: e
+    explanation: x
+impl_tradeoffs:
+  - impl: naive
+    strength: s
+    weakness: w
+    when_to_use: u
+follow_up_answers: []
+limitations_and_next:
+  - next
+override_p99_ms: 10

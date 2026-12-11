@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chaos-lab.local/schemas/report-analysis.schema.json",
+  "title": "chaos-lab report analysis",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "target_run_ids",
+    "executive_summary",
+    "key_findings",
+    "impl_tradeoffs",
+    "follow_up_answers",
+    "limitations_and_next"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "target_run_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9]{8}-[0-9]{6}-[a-z0-9-]+-[a-z0-9]{6}$"
+      }
+    },
+    "executive_summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "key_findings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "evidence",
+          "explanation"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "impl_tradeoffs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "impl",
+          "strength",
+          "weakness",
+          "when_to_use"
+        ],
+        "properties": {
+          "impl": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "maxLength": 40
+          },
+          "strength": {
+            "type": "string",
+            "minLength": 1
+          },
+          "weakness": {
+            "type": "string",
+            "minLength": 1
+          },
+          "when_to_use": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "follow_up_answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "question",
+          "status",
+          "answer"
+        ],
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "answered",
+              "open"
+            ]
+          },
+          "answer": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "limitations_and_next": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

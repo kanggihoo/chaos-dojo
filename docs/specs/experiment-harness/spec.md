@@ -98,7 +98,7 @@ uv run chaos clean --run <run-id>
 
 - [x] AC-33: Alloy의 스크레이프 대상은 run 네트워크에 있는 app 관리 포트뿐이며, 대상 목록이 결과에 기록된다; 하네스는 새 repeat의 앱에서 첫 스크레이프가 성공한 것을 확인한 뒤에 warmup을 시작한다. (D-13)
 - [x] AC-34: `chaos run`은 실행 중 `127.0.0.1`에 묶인 Grafana 주소를 출력한다; Grafana는 익명 읽기 전용으로 열리고 기본 admin 계정(`admin/admin`)으로는 로그인할 수 없다; 저장소에 커밋된 대시보드에서 현재 run·repeat의 앱 지표, k6 실시간 지표, 컨테이너 로그, trace, 단계·장애 annotation을 볼 수 있다; 실시간 k6 percentile에는 추정치라는 표시가 붙는다. (D-13)
-- [x] AC-35: 각 repeat 결과에는 Interfaces "결과 파일 배치"의 필수 파일이 있다; 로그는 파일별 상한과 보존 규칙을 지키고, UTF-8 글자 경계에서 자르며, 잘린 경우 그 사실을 표시한다; 관측 스택을 지운 뒤 `chaos report <run>`이 만든 HTML은 그 run의 `report.html`과 바이트 단위로 같다. (D-13, D-17)
+- [x] AC-35: 각 repeat 결과에는 Interfaces "결과 파일 배치"의 필수 파일이 있다; 로그는 파일별 상한과 보존 규칙을 지키고, UTF-8 글자 경계에서 자르며, 잘린 경우 그 사실을 표시한다; 관측 스택을 지운 뒤 `chaos report <run>`이 만든 HTML은 같은 렌더러 버전으로 기록된 그 run의 `report.html`과 바이트 단위로 같고, 반복 렌더링해도 항상 바이트 단위로 같다. (D-13, D-17)
 - [x] AC-36: repeat 시작과 끝에 호스트와 엔진의 시계 차이를 재서 기록한다; 엔진 시계를 쓰는 모든 소스(k6, Prometheus, Docker stats, 로그)의 시각은 그 값으로 호스트 UTC로 바꾼다; 차이나 드리프트가 한도를 넘으면 그 repeat는 invalid다. (D-13)
 - [x] AC-37: 하네스가 생성하는 결과 파일(사용자가 작성한 `inputs/` 사본과 dirty patch는 원본 그대로 복사하므로 제외)에는 다음이 들어가지 않는다: 사용자 홈 경로나 사용자 이름이 든 절대 경로, 호스트 이름, 생성된 자격 증명 값(DB, Grafana, WireMock), 서비스 계정 토큰, request id 지표 라벨. (D-5, D-13, D-21)
 

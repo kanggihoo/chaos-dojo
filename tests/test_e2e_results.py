@@ -14,7 +14,7 @@ import pytest
 import yaml
 
 from chaos.engine import ENV_ALLOW
-from chaos.report import render_runs
+from chaos.report import RENDERER_VERSION, render_runs
 from conftest import ROOT
 
 pytestmark = pytest.mark.e2e
@@ -50,8 +50,12 @@ def test_recorded_run(run):
     names = ident["conditions"].get("subprocess_env_names")
     if names is not None:
         assert set(names) <= set(ENV_ALLOW) | {"DOCKER_HOST", "CHAOS_DB_USER", "CHAOS_DB_PASSWORD", "CHAOS_WM_AUTH", "CHAOS_GF_PASSWORD"}
-    # AC-35: report reproduced from files only
-    assert (run / "report.html").read_text() == render_runs([run])
+    # AC-35: report reproduced deterministically from files only (same renderer version matches stored report.html)
+    rendered = render_runs([run])
+    assert rendered == render_runs([run])
+    stored_html = (run / "report.html").read_text(encoding="utf-8")
+    if f'<meta name="chaos-renderer-version" content="{RENDERER_VERSION}">' in stored_html:
+        assert stored_html == rendered
     projects = set()
     for rep in r["repeats"]:
         d = run / "repeats" / str(rep["n"])

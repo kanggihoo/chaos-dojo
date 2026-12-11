@@ -1,0 +1,56 @@
+schema_version: 1
+renderer_version: 2
+compact: true
+problem: external-api
+scenario: api-slow
+cross_env: false
+target_run_ids:
+  - 20261210-214109-external-api-api-slow-timeout-c9c1bc
+background:
+  source_available: true
+  problem_description: 주문 API가 외부 상품 API에 가격과 재고를 묻는다.
+  scenario_brief: {}
+  workload:
+    rate: 50
+    warmup_s: 30
+    measured_s: 120
+  faults: []
+  slo:
+    budget_ms: 500
+    success_ratio: 0.99
+  recovery:
+    interval_s: 1
+    max_s: 60
+    consecutive: 5
+  budgets: {}
+  config_diff:
+    varying: []
+    common: []
+comparison: null
+runs:
+  - run_id: 20261210-214109-external-api-api-slow-timeout-c9c1bc
+    impl: timeout
+    impl_description: lookup 전체 호출을 300 ms 기한으로 끊는다
+    impl_extra_dependencies: []
+    impl_readme_summary: null
+    exit_code: 0
+    error: null
+    live_status: ok
+    live_reasons: []
+    reproduce_cmd: uv run chaos run external-api/api-slow --impl timeout
+    identity: {}
+    aggregate: {}
+    segment_medians: {}
+    representative_repeat: 1
+    predict: null
+    observability_note: The observability stack stays up for the whole run.
+    repeats:
+      - n: 1
+        completion: complete
+        validity: valid
+        correctness: pass
+        slo: missed
+        exclusion: []
+        timeseries_summary:
+          available: false
+        timeseries: null

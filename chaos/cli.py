@@ -17,6 +17,10 @@ def main(argv=None):
     rp = sub.add_parser("report", help="render a report from stored results")
     rp.add_argument("runs", nargs="+")
     rp.add_argument("--allow-cross-env", action="store_true")
+    rp.add_argument("--json", dest="emit_json", action="store_true", help="emit report-data.json instead of HTML")
+    rp.add_argument("--compact", action="store_true", help="omit raw 2s timeseries arrays (for LLM input; requires --json)")
+    rp.add_argument("--analysis", metavar="<file>", help="merge a validated analysis.json into the HTML report")
+    rp.add_argument("--out", metavar="<path>", help="write output to a specific file (never overwrites)")
     c = sub.add_parser("clean", help="remove leftovers of finished runs")
     c.add_argument("--run", dest="run_id")
     try:
@@ -35,7 +39,15 @@ def main(argv=None):
         return run(spec, engine_mod.Engine())
     if args.cmd == "report":
         from .report import report_cmd
-        return report_cmd(root, args.runs, args.allow_cross_env)
+        return report_cmd(
+            root,
+            args.runs,
+            args.allow_cross_env,
+            emit_json=args.emit_json,
+            compact=args.compact,
+            analysis_path=args.analysis,
+            out_path=args.out,
+        )
     from .clean import clean_cmd
     return clean_cmd(engine_mod.Engine(), args.run_id)
 

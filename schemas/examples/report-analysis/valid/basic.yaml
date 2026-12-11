@@ -1,0 +1,24 @@
+schema_version: 1
+target_run_ids:
+  - 20261210-224419-external-api-api-slow-naive-8dc18c
+  - 20261210-214109-external-api-api-slow-timeout-c9c1bc
+executive_summary: timeout 기한 300ms가 스레드 고갈을 막아 201 p99를 13,716ms에서 179ms로 줄였고 ambiguous 주문을 0건으로 유지했다.
+key_findings:
+  - title: 업무 스레드 포화 차단
+    evidence: naive는 장애 구간 중 tomcat_threads_busy가 50/50에 도달했고 k6 timeout이 발생했으나 timeout은 최대 15/50 이하를 유지했다.
+    explanation: 50 rps에서 300ms 기한으로 끊으면 동시 점유 스레드가 약 15개로 제한되어 큐잉 지연이 쌓이지 않는다.
+impl_tradeoffs:
+  - impl: naive
+    strength: 정상 구간에서 추가 실패 로직이 없다.
+    weakness: 2초 지연 시 스레드가 고갈되어 p99가 13.7초까지 치솟고 ambiguous 주문이 124건 발생한다.
+    when_to_use: 비교 기준선 기록용.
+  - impl: timeout
+    strength: 장애 중에도 빠른 504 실패로 스레드와 장애 후 구간을 보호한다.
+    weakness: 장애 중 주문 성공률 자체는 높이지 못한다.
+    when_to_use: 외부 API 지연이 전체 서버로 번지는 것을 막아야 할 때.
+follow_up_answers:
+  - question: lookup 호출에 기한을 두면 장애 중에도 막히지 않나?
+    status: answered
+    answer: k6 timeout 0건, ambiguous 0건, 장애 후 구간 정상화로 확인됐다.
+limitations_and_next:
+  - 지연이 300~500ms 근처인 경계 시나리오와 circuit breaker impl을 추가로 비교해야 한다.

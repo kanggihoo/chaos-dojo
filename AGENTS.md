@@ -17,6 +17,8 @@ uv run pytest -m docker       # 실제 Docker 엔진
 uv run pytest -m e2e          # results/의 기록 점검
 uv run pytest tests/test_generate.py --update-expected   # Compose 생성 결과를 의도적으로 바꿨을 때 기대 파일 갱신
 uv run chaos run external-api/<scenario> --impl <impl>   # 실제 실행: run 하나에 약 25분, 엔진당 한 번에 하나
+uv run chaos report <run...> --json --compact            # LLM 분석용 경량 report-data.json 추출
+uv run chaos report <run...> --analysis <analysis.json>  # 데이터 + LLM 분석 합성 HTML 리포트 생성
 ```
 
 실제 실행은 오래 걸리므로 백그라운드로 돌리고, 첫 repeat의 `results/<run-id>/repeats/1/repeat.json`을 확인해 결함을 일찍 잡는다.
@@ -25,6 +27,7 @@ uv run chaos run external-api/<scenario> --impl <impl>   # 실제 실행: run �
 
 - **spec이 계약이다.** 수용 기준, 인터페이스, 제약을 바꿔야 하는 코드는 쓰기 전에 사용자에게 해당 문구와 이유를 보여 주고 결정을 받는다. 바꾸기로 하면 `decisions.md`와 `spec.md`를 함께 갱신한다.
 - problem 데이터 문서(problem·scenario·impl의 README와 PROVENANCE)는 `docs/templates/`의 템플릿을 따른다.
+- 리포트 LLM 분석을 붙일 때는 원본 `results/` 대신 `uv run chaos report <runs...> --json --compact`로 뽑은 JSON만 읽고, `schemas/report-analysis.schema.json`에 맞는 `analysis.json`을 작성해 `--analysis`로 합성한다. HTML을 직접 손으로 쓰거나 수치 데이터를 수정하지 않는다.
 - 필요한 것만 구현한다: 가장 작은 완전한 변경, 이미 있는 helper 재사용, 의존성 추가 없이.
 - 고정 스택: Spring Boot 4, Java 21, JdbcTemplate(JPA 아님), 하네스는 uv 기반 Python. OS별 분기 코드는 쓰지 않는다(OS 차이는 psutil·platformdirs 안에서만).
 - problem·scenario·impl은 데이터(YAML)다. problem별 Python 코드나 손으로 쓴 Compose 파일 없이, 하네스가 Compose를 생성한다.

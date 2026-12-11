@@ -1,0 +1,22 @@
+schema_version: 2
+renderer_version: 2
+compact: true
+problem: external-api
+scenario: api-slow
+cross_env: false
+target_run_ids:
+  - 20261210-214109-external-api-api-slow-timeout-c9c1bc
+background:
+  source_available: false
+  problem_description: null
+  scenario_brief: {}
+  workload: {}
+  faults: []
+  slo: null
+  recovery: null
+  budgets: {}
+  config_diff:
+    varying: []
+    common: []
+comparison: null
+runs: []
