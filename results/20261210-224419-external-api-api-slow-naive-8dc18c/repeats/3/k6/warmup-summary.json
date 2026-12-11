@@ -1,0 +1,96 @@
+{
+    "metrics": {
+        "http_req_duration{expected_response:true}": {
+            "min": 4.297278,
+            "med": 655.923124,
+            "p(99)": 3137.963446,
+            "max": 4314.930804
+        },
+        "iteration_duration": {
+            "min": 4.790443,
+            "med": 656.762423,
+            "p(99)": 3139.340085,
+            "max": 4316.384671
+        },
+        "http_req_waiting": {
+            "max": 4314.453409,
+            "min": 4.159794,
+            "med": 655.570958,
+            "p(99)": 3137.625648
+        },
+        "data_received": {
+            "count": 409862,
+            "rate": 13609.571245515164
+        },
+        "vus": {
+            "min": 2,
+            "max": 98,
+            "value": 5
+        },
+        "http_req_duration": {
+            "min": 4.297278,
+            "med": 655.923124,
+            "p(99)": 3137.963446,
+            "max": 4314.930804
+        },
+        "http_req_sending": {
+            "max": 0.232425,
+            "min": 0.023956,
+            "med": 0.065084,
+            "p(99)": 0.169094
+        },
+        "http_reqs": {
+            "count": 1501,
+            "rate": 49.841084168618366
+        },
+        "http_req_blocked": {
+            "min": 0.142173,
+            "med": 0.297661,
+            "p(99)": 0.665916,
+            "max": 4.525245
+        },
+        "vus_max": {
+            "value": 900,
+            "min": 900,
+            "max": 900
+        },
+        "http_req_receiving": {
+            "p(99)": 0.980239,
+            "max": 79.773643,
+            "min": 0.023365,
+            "med": 0.177982
+        },
+        "iterations": {
+            "rate": 49.841084168618366,
+            "count": 1501
+        },
+        "http_req_connecting": {
+            "med": 0.211125,
+            "p(99)": 0.534164,
+            "max": 4.354037,
+            "min": 0.099271
+        },
+        "http_req_tls_handshaking": {
+            "min": 0,
+            "med": 0,
+            "p(99)": 0,
+            "max": 0
+        },
+        "http_req_failed": {
+            "fails": 1501,
+            "passes": 0,
+            "value": 0
+        },
+        "data_sent": {
+            "count": 349891,
+            "rate": 11618.219041200566
+        }
+    },
+    "root_group": {
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {},
+        "name": "",
+        "path": ""
+    }
+}

@@ -1,0 +1,24 @@
+ Container chaos-e28331-r5-k6-run-f767860f3eee Creating 
+ Container chaos-e28331-r5-k6-run-f767860f3eee Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=4.01ms med=191.11ms p(99)=2.41s max=4.18s
+      { expected_response:true }...: min=4.01ms med=191.11ms p(99)=2.41s max=4.18s
+    http_req_failed................: 0.00%  0 out of 1500
+    http_reqs......................: 1500   49.882168/s
+
+    EXECUTION
+    iteration_duration.............: min=4.62ms med=191.79ms p(99)=2.41s max=4.18s
+    iterations.....................: 1500   49.882168/s
+    vus............................: 0      min=0         max=79 
+    vus_max........................: 900    min=900       max=900
+
+    NETWORK
+    data_received..................: 410 kB 14 kB/s
+    data_sent......................: 350 kB 12 kB/s
+
+
+

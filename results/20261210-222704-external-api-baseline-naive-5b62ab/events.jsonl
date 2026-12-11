@@ -1,0 +1,6 @@
+{"seq": 1, "kind": "images-start", "at": "2026-12-10T22:27:04.553Z"}
+{"seq": 2, "kind": "images-ready", "at": "2026-12-10T22:28:13.067Z", "duration_ms": 68515}
+{"seq": 3, "kind": "obs-start", "at": "2026-12-10T22:28:13.070Z"}
+{"seq": 4, "kind": "obs-ready", "at": "2026-12-10T22:28:19.017Z"}
+{"seq": 5, "kind": "log-redacted", "at": "2026-12-10T22:44:17.574Z", "file": "logs/alloy.log", "replacements": 32}
+{"seq": 6, "kind": "obs-removed", "at": "2026-12-10T22:44:18.716Z", "left": []}

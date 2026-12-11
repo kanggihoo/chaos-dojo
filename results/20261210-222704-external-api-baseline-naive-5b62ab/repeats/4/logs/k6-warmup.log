@@ -1,0 +1,24 @@
+ Container chaos-e28331-r4-k6-run-4a1ec068b226 Creating 
+ Container chaos-e28331-r4-k6-run-4a1ec068b226 Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=4.38ms med=1.63s p(99)=3.93s max=4.93s
+      { expected_response:true }...: min=4.38ms med=1.63s p(99)=3.93s max=4.93s
+    http_req_failed................: 0.00%  0 out of 1501
+    http_reqs......................: 1501   49.936343/s
+
+    EXECUTION
+    iteration_duration.............: min=4.98ms med=1.63s p(99)=3.93s max=4.93s
+    iterations.....................: 1501   49.936343/s
+    vus............................: 8      min=2         max=151
+    vus_max........................: 900    min=900       max=900
+
+    NETWORK
+    data_received..................: 410 kB 14 kB/s
+    data_sent......................: 350 kB 12 kB/s
+
+
+

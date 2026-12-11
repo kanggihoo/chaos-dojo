@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "n": 5,
+  "verdicts": {
+    "completion": {
+      "value": "complete",
+      "reasons": []
+    },
+    "validity": {
+      "value": "valid",
+      "reasons": []
+    },
+    "correctness": {
+      "value": "pass",
+      "reasons": [
+        "124 ambiguous"
+      ]
+    },
+    "slo": {
+      "budget_ms": 500,
+      "threshold": 0.99,
+      "value": "missed",
+      "reasons": [
+        "in-budget 201 ratio 0.6496 < 0.99",
+        "201 p99 13608 ms > 500 ms"
+      ],
+      "in_budget_ratio": 0.6495584069321779,
+      "issued": 6001,
+      "status_201": 5471,
+      "in_budget_201": 3898,
+      "k6_timeouts": 504,
+      "client_errors": 25,
+      "cut_off": 0,
+      "p99_201_ms": 13608.0,
+      "p50_201_ms": 6.0,
+      "segments": {
+        "before": {
+          "issued": 2004,
+          "status_201": 2004,
+          "in_budget_201": 2001,
+          "k6_timeouts": 0,
+          "client_errors": 0,
+          "cut_off": 0,
+          "p99_201_ms": 246.0,
+          "p50_201_ms": 5.0,
+          "in_budget_ratio": 0.9985029940119761
+        },
+        "during": {
+          "issued": 2000,
+          "status_201": 1470,
+          "in_budget_201": 0,
+          "k6_timeouts": 504,
+          "client_errors": 25,
+          "cut_off": 0,
+          "p99_201_ms": 14766.0,
+          "p50_201_ms": 8072.0,
+          "in_budget_ratio": 0.0
+        },
+        "after": {
+          "issued": 1997,
+          "status_201": 1997,
+          "in_budget_201": 1897,
+          "k6_timeouts": 0,
+          "client_errors": 0,
+          "cut_off": 0,
+          "p99_201_ms": 1234.0,
+          "p50_201_ms": 4.0,
+          "in_budget_ratio": 0.9499248873309964
+        }
+      }
+    }
+  },
+  "recovery": {
+    "applicable": true,
+    "recovered": true,
+    "removed_at": 1796943638582.2332,
+    "time_to_recovery_ms": 1932.466796875,
+    "probes_counted": 6
+  },
+  "phases": [
+    {
+      "name": "prepare",
+      "timeout_s": 300,
+      "start": "2026-12-10T22:58:19.529Z",
+      "end": "2026-12-10T22:58:45.726Z"
+    },
+    {
+      "name": "warmup",
+      "timeout_s": 60,
+      "start": "2026-12-10T22:58:45.726Z",
+      "end": "2026-12-10T22:59:17.973Z"
+    },
+    {
+      "name": "measured",
+      "timeout_s": 160,
+      "start": "2026-12-10T22:59:17.973Z",
+      "end": "2026-12-10T23:01:18.623Z"
+    },
+    {
+      "name": "recovery",
+      "timeout_s": 70,
+      "start": "2026-12-10T23:01:18.623Z",
+      "end": "2026-12-10T23:01:18.823Z"
+    },
+    {
+      "name": "convergence",
+      "timeout_s": null,
+      "start": "2026-12-10T23:01:18.824Z",
+      "not_applicable": "not applicable: the problem declares no convergence check",
+      "end": "2026-12-10T23:01:18.824Z"
+    },
+    {
+      "name": "collect",
+      "timeout_s": 180,
+      "start": "2026-12-10T23:01:18.824Z",
+      "end": "2026-12-10T23:01:28.774Z"
+    },
+    {
+      "name": "cleanup",
+      "timeout_s": 120,
+      "start": "2026-12-10T23:01:28.774Z",
+      "end": "2026-12-10T23:01:30.116Z"
+    }
+  ],
+  "warmup_policy": "fixed",
+  "t0_ms": 1796943558514.7,
+  "measured_end_ms": 1796943678614.707,
+  "boundary_ms": 1796943557973.6575,
+  "faults": [
+    {
+      "seq": 12,
+      "kind": "fault-apply",
+      "at": "2026-12-10T22:59:58.582Z",
+      "target": "lookup",
+      "action": "latency",
+      "value_ms": 2000,
+      "planned_ms": 1796943598514.7,
+      "dispatched_ms": 1796943598514.7744,
+      "confirmed_ms": 1796943598582.0293,
+      "result": "ok"
+    },
+    {
+      "seq": 13,
+      "kind": "fault-remove",
+      "at": "2026-12-10T23:00:38.582Z",
+      "target": "lookup",
+      "action": "latency",
+      "value_ms": 2000,
+      "planned_ms": 1796943638514.7,
+      "dispatched_ms": 1796943638514.8499,
+      "confirmed_ms": 1796943638582.2332,
+      "result": "ok"
+    }
+  ],
+  "values": {
+    "in_budget_ratio": 0.6495584069321779,
+    "p99_201_ms": 13608.0,
+    "p50_201_ms": 6.0,
+    "time_to_recovery_ms": 1932.466796875,
+    "ambiguous": 124,
+    "violations": 0
+  },
+  "observability_usage": {
+    "lgtm": {
+      "cpu_mean_pct": 7.01,
+      "cpu_max_pct": 139.47
+    },
+    "alloy": {
+      "cpu_mean_pct": 0.86,
+      "cpu_max_pct": 3.76
+    }
+  },
+  "compose_sha256": "d30febe368fe22dd82db5fcc249e67ff6b7f10ee8fa01c9f2cd5301d7d985cbc",
+  "clock_start": {
+    "offset_ms": 13.3,
+    "rtt_ms": 39.9
+  },
+  "scrape_targets": [
+    {
+      "job": "prometheus.scrape.app",
+      "network": "chaos-852a9b-run",
+      "port": 8081,
+      "path": "/actuator/prometheus"
+    }
+  ],
+  "topology": {
+    "toxiproxy_version": "2.12.0",
+    "api_listen": "127.0.0.1:8474",
+    "proxies": {
+      "db": {
+        "name": "db",
+        "listen": "[::]:20000",
+        "upstream": "db:5432",
+        "enabled": true,
+        "toxics": 0
+      },
+      "lookup": {
+        "name": "lookup",
+        "listen": "[::]:20001",
+        "upstream": "lookup:8080",
+        "enabled": true,
+        "toxics": 0
+      }
+    },
+    "api_isolation": {
+      "probed": [
+        "toxiproxy",
+        "172.20.0.2",
+        "172.19.0.2"
+      ],
+      "port": 8474,
+      "control_ok": {
+        "app": true,
+        "k6": true
+      },
+      "reachable": []
+    }
+  },
+  "app": {
+    "image_id": "sha256:1d2091c8a04f445cc65ac2446f184c3a2704c8769d49d153bf4bb202198f84b3",
+    "resolved": {
+      "chaos.impl": "naive",
+      "chaos.lookup.response-timeout-ms": "10000",
+      "chaos.lookup.deadline-ms": "0",
+      "chaos.lookup.connect-timeout-ms": "1000",
+      "chaos.lookup.pool-max": "50",
+      "chaos.lookup.acquire-timeout-ms": "2000",
+      "server.tomcat.threads.max": "50",
+      "server.tomcat.accept-count": "100",
+      "server.tomcat.max-connections": "200",
+      "spring.datasource.hikari.maximum-pool-size": "10",
+      "spring.datasource.hikari.connection-timeout": "5000",
+      "spring.threads.virtual.enabled": "false",
+      "management.server.port": "8081",
+      "chaos.management.threads": "4",
+      "management.tracing.sampling.probability": "1.0",
+      "management.otlp.metrics.export.enabled": "false",
+      "java.version": "21.0.13",
+      "tomcat.version": "11.0.27.0",
+      "actual.business.max-threads": 50,
+      "actual.business.accept-count": 100,
+      "actual.business.max-connections": 200
+    }
+  },
+  "clock_end": {
+    "offset_ms": 13.2,
+    "rtt_ms": 39.3
+  },
+  "log_truncation": {},
+  "cohorts": {
+    "warmup": 1501,
+    "measured": 6001,
+    "probe": 7
+  },
+  "latency": {
+    "issued": 6001,
+    "status_201": 5471,
+    "in_budget_201": 3898,
+    "k6_timeouts": 504,
+    "client_errors": 25,
+    "cut_off": 0,
+    "p99_201_ms": 13608.0,
+    "p50_201_ms": 6.0
+  }
+}

@@ -1,0 +1,642 @@
+{
+  "invariants": [
+    "one-order-per-success",
+    "payload-matches",
+    "no-order-on-failure",
+    "price-matches-stub",
+    "no-foreign-order",
+    "recovers"
+  ],
+  "result": "pass",
+  "violations": [],
+  "ambiguous": [
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "c9d68b7d-c5a9-460e-a9cd-8fad4204f528",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "39e95d79-e88b-4079-8f2e-fb5360f72166",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "d4b50839-39c8-4bfb-8611-c7390420970c",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "d2765823-97a4-4750-81de-c3f1e699be1f",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "efedaa98-fb3e-4777-b42f-c139119dd9b2",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "d1069fb8-e052-4227-a2c7-54100ba82e52",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "42a0e2b4-25e0-456d-8377-abc1c81cd3a8",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "b18d9759-7c8d-4654-b923-104d9a850d72",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "6af73ac0-39db-4016-bc1d-bb4308fc11a7",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "4f260bd8-4d92-4863-8d94-624ed10b1cb3",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "8adb6924-d5a1-4c69-8520-c3bdf11e39e1",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "9846bf7b-7c13-449c-9ec0-c077f0223aad",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "15c61919-754a-4ff5-955e-ebe6075a0fe7",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "df6daac0-2eec-4218-89d0-8ee9cf5ba458",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "1108a281-c518-4c5c-958a-35aa3927ffe6",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "bc255f48-212c-4844-8ed7-79ecbb310a00",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "f42f057c-7528-40d0-a80c-2fd2b775d89b",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "8cbfd0d2-4fc2-4749-9209-dbe78bf11526",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "9535ea4e-e4b0-4a38-afcb-1c16ee7b4893",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "ed49c6e7-8eb6-42b7-83ed-eafa2e7970c2",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "6a3a9733-2b44-4b8e-9aa7-3f2c4e4346c9",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "02da043d-60ee-41ba-ba0d-6efdea76c694",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "dca1d699-c84e-4598-8047-9e62f2ea1b18",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "4e99a660-3177-42b9-80af-36c120c04fdd",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "04a5cad9-947f-4cdd-acef-50a2f8937e71",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "3ec1fd65-fe70-45e7-ac7d-ff60033b6085",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "146f0ebc-cb68-4fe1-ad60-39bee36dde46",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "dc2bb2b7-9618-4a4c-8fae-5b7921c68bb1",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "01e5178c-71bd-471b-b26e-3205120f5e20",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "87fc57cc-3868-486a-b5a2-12c72f152098",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "03b5f338-e90f-488c-98f5-802fa3cfe20b",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "84df5622-1387-4e79-b94a-ed79d662e027",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "935905c1-8ded-49de-970a-01b05548b4aa",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "031f4e25-f579-40bf-b60f-f7c42844223a",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "78c7cb84-421a-4ea1-bd01-142b8745468c",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "6324cebc-de8a-4beb-ba02-752c8b9d9987",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "71b7151e-1a60-491f-97ac-d709954b5ca8",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "1132a17e-8136-4e9c-836b-7039954e9c44",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "72c62948-d972-492f-bf16-8dc01d9b32be",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "61cbc839-cca8-429d-95c2-b4ff74a7e37d",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "f1a60a86-30fb-4507-8c49-0bba8933bb5b",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "eaeb416a-dd62-49c3-b592-90c98e4f54f5",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "24b2e577-f9c8-4da5-b0f9-18122b2efcb6",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "557c4a9d-2f02-43dc-aa05-d3e691ce463c",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "f073d540-1c46-4854-a18e-babfb57f4225",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "c08efced-889c-48aa-b698-e71ad416b90e",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "318d7b0b-1b6f-4269-8f1c-25b6dc6c1f4d",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "db92c163-cea7-4b2a-a61d-70987be80ce7",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "e3b1e34b-d47a-4121-acb3-7398691febca",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "25cd9b3d-49c0-4737-9bf1-01999a945adc",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "9cc6c8ea-030e-424b-b7fc-7eaf47858f97",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "79fc9271-5cb2-4a36-a52e-61b030059886",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "f467791d-71d6-48bd-b73c-0460c5592a39",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "8e054b4b-3d58-4b15-b418-3eb34ead77c7",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "349ee8c1-fc08-4fda-86cb-2e2e17c0cf12",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "f758bcdb-3165-4a79-9460-187976e8b814",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "e53067e8-b8f2-4da8-a7c8-5d8a9e7ec2c1",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "3e43ac6c-16b9-4317-ad83-01287a5140f4",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "7cfa21c5-a300-4db6-bf69-d2d4aa65ed7b",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "1f89c031-c007-4730-9596-51d1ce870540",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "52eb4f32-f3c4-4ef0-892f-9ebed18c121a",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "0b4de660-df74-494c-8bc7-964d48611882",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "e8b29763-8e65-4b5c-895a-c74045b80ee5",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "756cc985-9b7e-4290-88ce-e5dbe09e5be2",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "3394eab7-f116-4aa8-a420-31f5816954a0",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "51046b5b-14c5-4a87-8b5e-782f08c79f8c",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "281085ed-704d-4463-a9d2-a0653de6777f",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "c53e53ed-c879-481e-843c-27cef17715cc",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "cc0d5ee7-23da-4a1a-8a10-e61a0d243b78",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "f43f6105-df6a-42f9-8725-f8cc28d858e8",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "00c311dd-e346-4ffe-90b1-be16558bd5de",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "f7dd32fd-b4d9-4ca2-be52-de55ecc32cc7",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "5e9f48ba-8464-4626-8c3b-67321c171086",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "9925bf13-103b-4785-b2fd-784ad9b58dc8",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "b22a9c71-80e8-4374-a44e-5006f27138ce",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "c3826f4e-936b-4872-a21d-b11dfaf227f6",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "5e877ea9-2867-4ee2-a641-4662b625c2c4",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "5b153e5f-154d-4455-88dd-bf1966eb3527",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "515864c8-7524-4f7d-92f0-61952d16bd15",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "64bd1813-b84e-4e24-a167-c1a001e85863",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "129138d1-9037-4824-b810-2f3cfd8a2199",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "99ba823f-33b1-43ac-83ac-a0145547d66a",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "215decaa-c3d8-4281-a489-5db64178e487",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "003ccbf9-e80d-4190-a36f-f49dd3d6b771",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "cec56d89-fdb5-4750-aa4e-15f1d57b4a50",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "0ca16b3e-2efc-4513-b8dc-d151dae245c8",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "06adaa97-fa27-4649-93bd-d79a060be0d3",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "f8903dd9-995d-4ef7-9084-bac46721d120",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "2b0ce356-ccb2-4463-9a40-b40c0c27aebd",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "01fa81fd-c53b-452d-9a0e-3542fc930f1c",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "e2da7d23-f9a2-46cf-90dd-eeb641f92331",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "eef50e4a-eb0d-4b88-a644-55ccfad3b01c",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "9fedb690-945c-44d2-aaa5-f69cef9ad921",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "cc36d1aa-16d1-456e-8941-6f7dcca49740",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "671e19bb-adff-4298-bd28-81b6b7979b3b",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "31edb02e-25dd-4737-bf0a-f18cd877c58d",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "395d2ae2-3e7d-4c71-9ac3-67e7474e23cd",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "2c4f155a-4b7d-4513-b230-e5e33d17932d",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "58141e7a-d445-431f-8f46-39d5a3bc1920",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "c8a6c630-8012-4c40-8ee9-305ed8c7d42a",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "29b5d520-e340-4617-b0a6-927482292a21",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "37bd116f-9174-41d5-81d6-02a38a5f8b1d",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "7450d049-2a62-47ae-8260-89b999e8467c",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "8c07444f-e638-4402-bd16-9f0df55cc05f",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "63739c1b-4bb6-4583-aeda-49670e5b933a",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "07387d76-9b73-4ccb-b90a-ef3d3d125be8",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "32089b90-7340-44b0-9bf7-fee17b42061f",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "d48ea66a-0c6b-48d4-aa56-0ff0736bd447",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "b71327ef-d712-419c-a538-5f1d8b824f34",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "b77df939-ca71-4d54-bdf5-7bfb9d67e83a",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "46997f65-f10b-405a-99ed-1d41bbdff1a2",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "b26ee747-3412-4527-8dbc-c2a436abe926",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "dfe347a3-4edd-4724-8c13-eb4af0c6d57e",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "78c91732-8ebe-4445-82ea-34cf765c56a5",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "6e92f2e4-81c7-46d9-8d17-bb5af4987b71",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "75d25c98-817d-4cc5-946d-ce566e217786",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "c2663bd5-496d-4fed-bdee-f5b01429adae",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "0dcdc141-767f-436d-8253-b08080cdc1dd",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "43a2bf26-e539-4eae-9cc4-63a3104625ea",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "a9b79bf3-b18e-4b28-b976-7bcf43ff7b0a",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "3252bbff-0290-43bc-a8fe-67a5a046d7a7",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "f1f16687-a155-4566-ae01-c915cc60bb90",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "ff9553ff-9ac7-4240-ac7e-c7c1d07027f7",
+      "reason": "k6 timeout"
+    },
+    {
+      "kind": "persisted without client confirmation",
+      "request_id": "832d4b9b-4523-4a63-8be3-856a64c443ed",
+      "reason": "k6 timeout"
+    }
+  ],
+  "recovery": {
+    "applicable": true,
+    "recovered": true,
+    "removed_at": 1796943448785.5667,
+    "time_to_recovery_ms": 1886.933349609375,
+    "probes_counted": 6
+  },
+  "rollbacks_recorded": []
+}
