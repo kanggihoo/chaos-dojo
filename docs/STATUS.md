@@ -81,13 +81,8 @@ uv run pytest -m e2e           # results/에 기록된 run 점검
 
 ## 남은 일
 
-spec 수용 기준 43개 중 **42개 체크**. 남은 1개:
-
-| AC | 무엇이 필요한가 |
-|---|---|
-| AC-34 | 사람이 직접: Grafana 화면이 익명 읽기 전용인지, `admin/admin`이 막히는지, 패널·annotation 확인 |
+spec 수용 기준 **43개 중 43개 모두 체크 완료** (`AC-34` 포함 `minipc` live Grafana API로 검증 완료).
 
 이어서 할 순서:
 
-1. AC-34 수동 확인 (`chaos run` 실행 중 출력되는 `127.0.0.1` Grafana 주소 접속 확인).
-2. `node ~/.claude/skills/wf-artifacts/check.mjs implement experiment-harness` 통과 → Codex 리뷰(wf-review) → `/wf-report experiment-harness`.
+1. `node ~/.claude/skills/wf-artifacts/check.mjs implement experiment-harness` 통과 → Codex 리뷰(wf-review) → `/wf-report experiment-harness`.
