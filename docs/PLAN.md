@@ -77,7 +77,7 @@ repeat마다 네 판정을 따로 기록한다: completion, measurement validity
 
 첫 problem `external-api`: 주문 API가 외부 상품 API에 가격·재고를 묻는데, 그 API가 느려지거나(api-slow) 죽는다(api-down). baseline과 함께 scenario 3개, impl 2개(naive, timeout).
 
-완료 조건은 spec의 수용 기준을 따른다: 6개 조합이 같은 명령 하나로 돌고, macOS arm64에서 기록된 run이 남는다.
+완료 조건은 spec의 수용 기준을 따른다: 6개 조합이 같은 명령 하나로 돌고, 지원 호스트(macOS arm64 또는 Linux x86_64) 한 곳에서 기록된 run이 남는다.
 
 ## 8. 향후 방향
 

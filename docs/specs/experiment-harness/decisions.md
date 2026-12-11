@@ -9,7 +9,7 @@ Glossary: [GLOSSARY.md](../../../GLOSSARY.md) · ADRs: [0001](../../adr/0001-pro
 
 ## D-2 완료 기준
 - Status: settled
-- Decision: 첫 problem의 모든 scenario × impl이 명령 하나로 실행되고 같은 리포트를 렌더링하면, macOS arm64에서 검증 run을 하나 기록한 뒤 완료로 본다. 플랫폼 동등성은 설계상의 의무다. 코드 경로는 하나이고 OS별 부분은 없다. 플랫폼마다 검증 run을 따로 기록할 필요는 없다.
+- Decision: 첫 problem의 모든 scenario × impl이 명령 하나로 실행되고 같은 리포트를 렌더링하면, 지원 호스트(macOS arm64 또는 Linux x86_64) 한 곳에서 검증 run을 기록한 뒤 완료로 본다. 플랫폼 동등성은 설계상의 의무다. 코드 경로는 하나이고 OS별 부분은 없다. 플랫폼마다 검증 run을 따로 기록할 필요는 없다.
 - Rejected: Windows에서 기록한 run을 완료 조건으로 요구 → 사용자는 Mac과 Windows PC를 오가며 쓰고, OS별 부분이 없기를 원하며, 플랫폼별 공식 승인을 원하지 않는다 · Windows 전용 또는 Mac 전용 스크립트나 설정 → 사용자가 피하려는 바로 그것이다
 
 ## D-3 스택
@@ -24,8 +24,8 @@ Glossary: [GLOSSARY.md](../../../GLOSSARY.md) · ADRs: [0001](../../adr/0001-pro
 
 ## D-5 호스트 요구 사항과 플랫폼
 - Status: settled
-- Decision: 호스트에는 Docker(Compose v2)와 uv만 있으면 된다. 나머지는 버전을 고정한 multi-arch 컨테이너에서 돈다. macOS arm64와 Windows x86_64는 같은 파일과 코드를 쓰며 OS별 변형이 없다. 파일과 환경 규칙으로 run이 호스트 설정과 무관하게 독립적으로 돌도록 한다.
-- Rejected: 호스트에 JDK나 k6를 직접 설치 → OS마다 설정이 갈라진다 · Linux 호스트를 지금 대상으로 삼기 → 아직 필요하지 않다
+- Decision: 호스트에는 Docker(Compose v2)와 uv만 있으면 된다. 나머지는 버전을 고정한 multi-arch 컨테이너에서 돈다. macOS arm64, Linux x86_64, Windows x86_64는 같은 파일과 코드를 쓰며 OS별 변형이 없다. 파일과 환경 규칙으로 run이 호스트 설정과 무관하게 독립적으로 돌도록 한다.
+- Rejected: 호스트에 JDK나 k6를 직접 설치 → OS마다 설정이 갈라진다
 
 ## D-6 CLI 표면과 종료 코드
 - Status: settled

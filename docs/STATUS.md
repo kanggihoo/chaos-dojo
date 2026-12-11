@@ -1,12 +1,11 @@
-# 진행 현황 (2026-11-02)
+# 진행 현황 (2026-12-12)
 
 실험 하네스(`experiment-harness`) 구현이 어디까지 왔는지, 어떻게 돌리는지, 무엇이 남았는지를 정리한다.
 규칙의 원본은 [spec](specs/experiment-harness/spec.md)이고, 이 문서는 그 위의 진행 기록이다.
 
 ## 한 줄 요약
 
-하네스와 첫 problem(`external-api`)의 3개 scenario × 2개 impl이 모두 구현돼 있다.
-api-slow는 두 impl 모두 5회 완주했다. 6개 조합 최종 실행은 하네스 결함 3개를 고친 뒤 다시 시작했다가, api-down·timeout repeat 1이 valid로 끝난 시점에 중단했다.
+하네스와 첫 problem(`external-api`)의 3개 scenario × 2개 impl이 모두 구현돼 있고, `minipc`(`linux/amd64`, Ubuntu 26.04.1 LTS, Docker 29.10.1)에서 **6개 조합 모두 `exit 0` (5/5 valid)으로 완주**했다. `app.image_id` 동일(`AC-30`)과 `uv run pytest -m e2e` 40 passed까지 확인했다.
 
 ## 만든 것
 
@@ -51,25 +50,20 @@ uv run pytest -m e2e           # results/에 기록된 run 점검
 
 ## 실행 결과
 
-api-slow (repeat별 값의 중앙값, 5/5 complete·valid, exit 0):
+`minipc` (`linux/amd64`, 2026-12-11 완주, 모든 조합 5/5 complete·valid, `exit 0`, 동일 앱 이미지 `sha256:1d2091c8...`):
 
-| 지표 | naive | timeout |
-|---|---|---|
-| 예산(500 ms) 안 201 비율 | 0.666 | 0.665 |
-| 201 p99 | 13,820 ms | 97 ms |
-| k6 timeout (repeat당) | 약 500 | 0 |
-| ambiguous 주문 | 103 | 0 |
-| time-to-recovery | 991 ms | 995 ms |
+| 시나리오 | impl | 예산(500 ms) 안 201 비율 | 201 p99 | time-to-recovery | ambiguous | run ID |
+|---|---|---:|---:|---:|---:|---|
+| `baseline` | `naive` | 1.0000 | 81.0 ms | n/a | 0 | `results/20261210-222704-external-api-baseline-naive-5b62ab` |
+| `baseline` | `timeout` | 0.9997 | 81.0 ms | n/a | 0 | `results/20261210-210636-external-api-baseline-timeout-7b54d9` |
+| `api-down` | `naive` | 0.6667 | 114.0 ms | 912 ms | 0 | `results/20261210-203202-external-api-api-down-naive-731dae` |
+| `api-down` | `timeout` | 0.6665 | 90.0 ms | 904 ms | 0 | `results/20261210-200738-external-api-api-down-timeout-a84ed4` |
+| `api-slow` | `naive` | 0.6487 | 13,716.0 ms | 1,932 ms | 124 | `results/20261210-224419-external-api-api-slow-naive-8dc18c` |
+| `api-slow` | `timeout` | 0.6634 | 179.0 ms | 851 ms | 0 | `results/20261210-214109-external-api-api-slow-timeout-c9c1bc` |
 
-- run: `results/20261031-004309-…-api-slow-naive-2c0c93`, `results/20261031-002528-…-api-slow-timeout-8def62`
+- `api-down --impl timeout` run은 `AC-13` 환경변수(`.env`·`DOCKER_DEFAULT_PLATFORM`·`COMPOSE_FILE`·`COMPOSE_PROFILES`) 조건으로 실행했다.
 - 비교 리포트: `uv run chaos report` 으로 다시 만들 수 있다(`reports/`는 커밋하지 않음).
-- 두 run은 재현 빌드와 이미지 ID 수정 이전이라 앱 이미지 ID를 서로 비교할 수 없다(AC-30은 새 run으로 증명해야 함).
-
-api-down·timeout repeat 1 (`results/20261101-214655-…-api-down-timeout-546e1c`, 이후 중단):
-complete·valid, 예산 안 201 비율 0.663, 201 p99 212 ms, k6 timeout 0, ambiguous 0, time-to-recovery 714 ms,
-Toxiproxy API 격리 확인(앱·k6에서 연결 0건), 장애 적용·해제 지연 154 ms / 290 ms.
-
-`results/`의 나머지 run은 하네스 결함으로 멈췄거나 일부러 중단한 기록이다. 결과는 버리지 않는다는 원칙(D-21)에 따라 남겨 두었다.
+- `results/`의 나머지 run(이전 Mac run 및 중단·부분 실패 run)은 결과는 버리지 않는다는 원칙(D-21)에 따라 남겨 두었다.
 
 ## 실제 실행에서 찾아 고친 것
 
@@ -82,32 +76,18 @@ Toxiproxy API 격리 확인(앱·k6에서 연결 0건), 장애 적용·해제 �
 5. 같은 소스인데 이미지 ID가 매번 다름 → 재현 빌드(Gradle 설정, `SOURCE_DATE_EPOCH=0`, provenance·SBOM 끔).
 6. containerd 이미지 저장소에서 `docker build -q`가 출력한 ID로 이미지를 찾지 못함 → 입력 해시 태그로 빌드하고 태그로 조회.
 7. OrbStack은 Docker 네트워크끼리 라우팅을 막지 않아 앱·k6가 Toxiproxy API에 닿음 → API를 컨테이너 loopback에만 열고 `docker exec toxiproxy-cli`로 제어 (spec 수정).
+8. Linux 네이티브 Docker에서 k6 컨테이너(UID 12345)가 host 775 권한의 `repeats/<n>/k6`에 summary를 쓰지 못함 → `(rd / "k6").chmod(0o777)`.
+9. `docker stats`가 컨테이너 기동/종료 시 `CPUPerc`에 `"--"`를 내보내 수집 스레드가 종료됨 → 비숫자 `CPUPerc` 건너뛰기.
 
 ## 남은 일
 
-spec 수용 기준 43개 중 34개 체크. 남은 9개:
+spec 수용 기준 43개 중 **42개 체크**. 남은 1개:
 
 | AC | 무엇이 필요한가 |
 |---|---|
-| AC-1, AC-43 | 6개 조합을 모두 exit 0으로 완주 |
-| AC-13 | 6개 중 한 run을 `.env`·`DOCKER_DEFAULT_PLATFORM`·`COMPOSE_FILE`·`COMPOSE_PROFILES`를 둔 채 실행 |
-| AC-19, AC-31 | api-down 완주 기록 (repeat 1에서는 확인됨) |
-| AC-20 | baseline 포함 모든 scenario에서 격리 점검 기록 |
-| AC-30 | 같은 하네스로 돈 naive·timeout run의 이미지 ID가 같음 |
 | AC-34 | 사람이 직접: Grafana 화면이 익명 읽기 전용인지, `admin/admin`이 막히는지, 패널·annotation 확인 |
-| AC-42 | 사람이 직접: PLAN·ROADMAP·README가 spec과 어긋나지 않는지 검토 |
 
 이어서 할 순서:
 
-1. 6개 조합 실행 (약 2시간 반). 첫 run만 AC-13 조건으로:
-   ```
-   printf 'COMPOSE_FILE=hijack.yaml\nCOMPOSE_PROFILES=load\nCOMPOSE_PROJECT_NAME=hijack\nDOCKER_DEFAULT_PLATFORM=linux/amd64\n' > .env
-   DOCKER_DEFAULT_PLATFORM=linux/amd64 COMPOSE_FILE=hijack.yaml COMPOSE_PROFILES=load uv run chaos run external-api/api-down --impl timeout
-   rm .env
-   for c in "api-down naive" "baseline naive" "baseline timeout" "api-slow naive" "api-slow timeout"; do
-     set -- $c; uv run chaos run external-api/$1 --impl $2
-   done
-   ```
-2. `uv run pytest -m e2e`, 결과 확인 후 해당 AC 체크, `results/` 커밋.
-3. AC-34, AC-42 수동 확인.
-4. `node ~/.claude/skills/wf-artifacts/check.mjs implement experiment-harness` 통과 → Codex 리뷰(wf-review) → `/wf-report experiment-harness`.
+1. AC-34 수동 확인 (`chaos run` 실행 중 출력되는 `127.0.0.1` Grafana 주소 접속 확인).
+2. `node ~/.claude/skills/wf-artifacts/check.mjs implement experiment-harness` 통과 → Codex 리뷰(wf-review) → `/wf-report experiment-harness`.

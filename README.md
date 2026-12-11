@@ -5,7 +5,7 @@
 
 ## 필요한 것
 
-Docker 엔진(Compose v2 포함)과 [uv](https://docs.astral.sh/uv/)만 있으면 된다. macOS와 Windows에서 같은 명령으로 동작한다.
+Docker 엔진(Compose v2 포함)과 [uv](https://docs.astral.sh/uv/)만 있으면 된다. macOS, Linux, Windows에서 같은 명령으로 동작한다.
 
 ## 명령
 

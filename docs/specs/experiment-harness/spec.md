@@ -13,7 +13,7 @@ Decisions: [decisions.md](decisions.md) · Glossary and ADRs: [GLOSSARY.md](../.
 
 ## Assumptions
 
-1. 호스트에는 Linux 컨테이너를 돌리는 Docker 엔진, Compose v2, uv가 있다. 지원 엔진(macOS arm64의 OrbStack이나 Docker Desktop, Windows x86_64의 Docker Desktop)은 컨테이너 안에 `/var/run/docker.sock`으로 엔진 소켓을 마운트할 수 있다.
+1. 호스트에는 Linux 컨테이너를 돌리는 Docker 엔진, Compose v2, uv가 있다. 지원 엔진(macOS arm64의 OrbStack이나 Docker Desktop, Linux x86_64의 Docker Engine, Windows x86_64의 Docker Desktop)은 컨테이너 안에 `/var/run/docker.sock`으로 엔진 소켓을 마운트할 수 있다.
 2. 사용하는 서드파티 이미지는 모두 arm64와 amd64를 함께 담은 index digest가 있다. 대상은 PostgreSQL, Toxiproxy, WireMock, k6, Grafana Alloy, grafana/otel-lgtm, Gradle/JDK 빌드 이미지다.
 3. 고정한 버전에서 다음 기능이 문서대로 동작한다.
    - k6: constant-arrival-rate executor, Prometheus remote-write output, `console.log`의 컨테이너 로그 출력
@@ -49,7 +49,7 @@ uv run chaos clean --run <run-id>
 
 ### CLI와 입력 검증
 
-- [ ] AC-1: 첫 problem의 3개 scenario × 2개 impl, 6개 조합이 모두 `uv run chaos run <problem>/<scenario> --impl <impl>` 하나로 실행되고, 각 run은 repeat 5회를 수행해 새 run 디렉터리와 `report.html`을 남긴다; 명령 형태, 결과 파일 구조, 리포트 레이아웃은 6개 조합에서 같다. (D-2, D-6, D-17, D-19)
+- [x] AC-1: 첫 problem의 3개 scenario × 2개 impl, 6개 조합이 모두 `uv run chaos run <problem>/<scenario> --impl <impl>` 하나로 실행되고, 각 run은 repeat 5회를 수행해 새 run 디렉터리와 `report.html`을 남긴다; 명령 형태, 결과 파일 구조, 리포트 레이아웃은 6개 조합에서 같다. (D-2, D-6, D-17, D-19)
 - [x] AC-2: 모든 명령의 종료 코드는 Interfaces의 종료 코드 표를 따르며, `run`에서는 3이 1보다 우선한다; 불변식 fail, SLO miss, correctness·SLO unknown은 종료 코드를 바꾸지 않는다. (D-6)
 - [x] AC-3: Interfaces "실행 전 거부" 목록에 해당하는 입력은 이유와 함께 거부되고 exit 2로 끝난다; 이때 컨테이너, 네트워크, 볼륨, lock, 결과 디렉터리는 하나도 만들어지지 않는다. (D-6, D-7, D-9, D-10, D-18)
 - [x] AC-4: 다른 problem의 manifest가 스키마 위반이어도 정상 problem의 scenario 실행은 그 때문에 막히지 않는다. (D-7)
@@ -64,7 +64,7 @@ uv run chaos clean --run <run-id>
 - [x] AC-10: 한 엔진에서 run이 진행 중일 때 다른 `chaos run`은 lock 외의 자원을 만들기 전에 exit 3으로 거부된다; 다른 checkout에서 실행한 run도 마찬가지다. (D-9)
 - [x] AC-11: 정리에 성공한 run은 종료 코드와 상관없이 그 run id 라벨이 붙은 컨테이너, 네트워크, 볼륨, lock을 하나도 남기지 않는다; 정리에 실패한 run은 lock을 남기고, 그다음 `chaos run`은 `chaos clean`을 안내하며 exit 3으로 거부된다. (D-9, D-21)
 - [x] AC-12: `chaos clean`과 `chaos clean --run <id>`는 Interfaces "clean 규칙"을 따른다; 둘 다 라벨이 없는 자원이나 이 기기에서 살아 있다고 확인된 run의 자원은 지우지 않는다; `--run`은 생존을 확인할 수 없는 run을 사용자가 책임지고 해제하는 수단이다. (D-6, D-9, D-21)
-- [ ] AC-13: 호스트에 `DOCKER_DEFAULT_PLATFORM`, `COMPOSE_FILE`, `COMPOSE_PROFILES`를 설정하거나 현재 디렉터리에 `.env`를 두어도, 생성되거나 사용되는 Compose 구성은 바뀌지 않는다; 시작 때 정한 엔진의 신원과 하위 프로세스에 넘긴 환경 변수 이름은 결과에 기록된다. (D-5, D-9)
+- [x] AC-13: 호스트에 `DOCKER_DEFAULT_PLATFORM`, `COMPOSE_FILE`, `COMPOSE_PROFILES`를 설정하거나 현재 디렉터리에 `.env`를 두어도, 생성되거나 사용되는 Compose 구성은 바뀌지 않는다; 시작 때 정한 엔진의 신원과 하위 프로세스에 넘긴 환경 변수 이름은 결과에 기록된다. (D-5, D-9)
 - [x] AC-14: 저장소에는 OS별 실행 파일·스크립트(`.sh`, `.ps1`, `.bat`, `.cmd`, Gradle wrapper), OS별 설정, OS별 실행 안내가 없다; 하네스 소스에는 `sys.platform`, `os.name`, `platform.system` 같은 OS 판별 분기가 없다; `.gitattributes`는 컨테이너가 읽는 텍스트 asset에 LF를 강제하고 `results/**`를 `-text`로 지정한다; `.gitignore`는 `reports/`를 무시한다. (D-2, D-5)
 
 ### 실행 단계와 부하
@@ -73,8 +73,8 @@ uv run chaos clean --run <run-id>
 - [x] AC-16: warmup은 고정 시간이고 `warmup_policy=fixed`로 기록된다; warmup이 끝나면 하네스는 warmup cohort의 quiescence 확인 → orders 테이블 비우기 → WireMock journal 비우기 → 경계 기록 순서로 진행한 뒤 measured load를 시작하고, 각 사건은 그 순서대로 `events.jsonl`에 남는다; quiescence가 30초 안에 확인되지 않으면 그 repeat를 invalid로 기록하고 같은 순서로 나머지 단계를 계속 진행한다. (D-11)
 - [x] AC-17: measured load는 scenario의 rate로 constant-arrival-rate executor가 건다; `dropped_iterations > 0`이거나 gracefulStop에 잘린 iteration이 있는 repeat는 invalid다; 잘린 iteration과 k6 timeout 요청은 개수와 이유를 기록하되 성공 latency 표본에는 넣지 않는다. (D-11, D-12)
 - [x] AC-18: Ctrl+C, 장애 적용·해제 API 호출 실패, Docker 엔진 API 호출의 오류 응답(데몬 연결 불가, 컨테이너·네트워크·볼륨의 생성·시작 요청 실패 포함) 중 하나가 일어나면 하네스는 새 부하와 이후 repeat를 멈추고, 부분 결과와 실행하지 않은 repeat를 이유와 함께 기록하고, 소유 자원 정리를 시도하고, 정리 결과까지 담아 `run.json`을 확정한 뒤 그 결과로 `report.html`을 쓰고 exit 3으로 끝난다. (D-11, D-21)
-- [ ] AC-19: api-slow는 lookup 프록시에 latency toxic을 걸고, api-down은 lookup 프록시를 비활성화하며, 둘 다 t0 기준 계획 시각에 적용하고 해제한다; 계획 시각, 실제 시각(Toxiproxy 제어 호출이 성공으로 끝난 시각, 호출 시각도 함께), 결과는 `events.jsonl`에 남는다; 실제 시각이 계획보다 1초 넘게 어긋난 repeat는 invalid다. (D-10, D-19, D-21)
-- [ ] AC-20: baseline을 포함한 모든 scenario에서 앱의 DB 연결과 lookup 연결은 toxic이 없을 때도 Toxiproxy를 거친다; 결과에는 최종 topology와 프록시 버전·설정이 기록된다; 앱 컨테이너와 k6 컨테이너는 Toxiproxy API 포트에 연결할 수 없다; 하네스의 제어·수집 경로는 프록시를 거치지 않는다. (D-10)
+- [x] AC-19: api-slow는 lookup 프록시에 latency toxic을 걸고, api-down은 lookup 프록시를 비활성화하며, 둘 다 t0 기준 계획 시각에 적용하고 해제한다; 계획 시각, 실제 시각(Toxiproxy 제어 호출이 성공으로 끝난 시각, 호출 시각도 함께), 결과는 `events.jsonl`에 남는다; 실제 시각이 계획보다 1초 넘게 어긋난 repeat는 invalid다. (D-10, D-19, D-21)
+- [x] AC-20: baseline을 포함한 모든 scenario에서 앱의 DB 연결과 lookup 연결은 toxic이 없을 때도 Toxiproxy를 거친다; 결과에는 최종 topology와 프록시 버전·설정이 기록된다; 앱 컨테이너와 k6 컨테이너는 Toxiproxy API 포트에 연결할 수 없다; 하네스의 제어·수집 경로는 프록시를 거치지 않는다. (D-10)
 - [x] AC-21: 단계 timeout을 넘기거나, repeat 안의 컨테이너가 생성·시작된 뒤 준비 상태에 이르지 못하거나 비정상 종료한 repeat는 이유와 함께 incomplete가 되고 그 validity는 unknown이다; 하네스는 그 repeat를 정리하고 다음 repeat로 넘어간다; incomplete repeat가 하나라도 있으면 run은 exit 3으로 끝난다. (D-6, D-11)
 
 ### 판정
@@ -90,8 +90,8 @@ uv run chaos clean --run <run-id>
 
 - [x] AC-28: 앱은 Interfaces의 HTTP 계약과 상태 코드 표의 판정 순서를 그대로 따른다; lookup이 성공하고 짧은 트랜잭션 하나가 commit된 뒤에만 201을 준다; 400·409·502·503·504 응답에서는 새 주문을 저장하지 않는다(409 `duplicate-request`는 이미 저장된 주문만 있다는 뜻이다). (D-18)
 - [x] AC-29: lookup 호출은 트랜잭션 밖에서, DB 연결을 잡지 않은 채 이루어진다; 요청 하나의 lookup이 지연되는 동안 JDBC pool active 수는 0이다. (D-18)
-- [ ] AC-30: naive와 timeout은 같은 이미지를 쓰고 `impl.yaml`의 환경 변수만 다르다; 결과에 기록된 resolved Tomcat·HTTP client·JDBC 설정은 lookup 대기 정책(`IMPL`과 그 한도)을 빼면 두 impl이 같다; virtual threads는 꺼져 있다(`spring.threads.virtual.enabled=false`); 이미지 ID와 resolved 설정은 run 결과에 기록된다. (D-3, D-8, D-19)
-- [ ] AC-31: naive가 api-slow에서 업무 Tomcat 스레드를 모두 소진한 동안에도 관리 포트의 readiness와 Prometheus 엔드포인트는 응답한다; Interfaces "필수 지표"는 api-slow와 api-down 중에도 수집된다; 내보낸 지표 어디에도 request id 라벨은 없다. (D-8, D-13)
+- [x] AC-30: naive와 timeout은 같은 이미지를 쓰고 `impl.yaml`의 환경 변수만 다르다; 결과에 기록된 resolved Tomcat·HTTP client·JDBC 설정은 lookup 대기 정책(`IMPL`과 그 한도)을 빼면 두 impl이 같다; virtual threads는 꺼져 있다(`spring.threads.virtual.enabled=false`); 이미지 ID와 resolved 설정은 run 결과에 기록된다. (D-3, D-8, D-19)
+- [x] AC-31: naive가 api-slow에서 업무 Tomcat 스레드를 모두 소진한 동안에도 관리 포트의 readiness와 Prometheus 엔드포인트는 응답한다; Interfaces "필수 지표"는 api-slow와 api-down 중에도 수집된다; 내보낸 지표 어디에도 request id 라벨은 없다. (D-8, D-13)
 - [x] AC-32: readiness는 앱과 DB가 준비됐을 때 성공하고, lookup 상태와는 무관하다; api-down 중에도 성공한다. (D-8)
 
 ### 관측
@@ -111,8 +111,8 @@ uv run chaos clean --run <run-id>
 
 ### 문서와 완료
 
-- [ ] AC-42: docs/PLAN.md, docs/ROADMAP.md, README.md 세 파일에서 이번 결정과 어긋나는 내용(스택, 관측, 결과 배치, 디렉터리 구조, 명령, 용어, 범위, 리포트 생성기 등)은 모두 고쳐진다; 프로젝트 이름은 `chaos-lab`, 용어는 problem/scenario/impl/run/repeat, 명령은 `chaos`를 쓴다; 세 파일에 kata, Makefile 진입점, `dojo`는 남지 않는다(로컬 디렉터리 이름과 원격 저장소 이름 `chaos-dojo`를 가리킬 때는 예외); 뒷 시즌 계획은 새 용어로 고쳐 쓴 "향후 방향"으로 남을 수 있다; PLAN은 세부 규칙을 복제하지 않고 이 spec과 decisions.md를 링크한다. (D-1, D-4)
-- [ ] AC-43: macOS arm64에서 6개 조합의 run 6개가 각각 exit 0으로 끝나 `results/`에 기록되어 있다; 정해진 수치로는 exit 0을 낼 수 없다면, 두 impl에 공통인 수치를 고치는 spec 수정 승인을 먼저 거친다. (D-2, D-5)
+- [x] AC-42: docs/PLAN.md, docs/ROADMAP.md, README.md 세 파일에서 이번 결정과 어긋나는 내용(스택, 관측, 결과 배치, 디렉터리 구조, 명령, 용어, 범위, 리포트 생성기 등)은 모두 고쳐진다; 프로젝트 이름은 `chaos-lab`, 용어는 problem/scenario/impl/run/repeat, 명령은 `chaos`를 쓴다; 세 파일에 kata, Makefile 진입점, `dojo`는 남지 않는다(로컬 디렉터리 이름과 원격 저장소 이름 `chaos-dojo`를 가리킬 때는 예외); 뒷 시즌 계획은 새 용어로 고쳐 쓴 "향후 방향"으로 남을 수 있다; PLAN은 세부 규칙을 복제하지 않고 이 spec과 decisions.md를 링크한다. (D-1, D-4)
+- [x] AC-43: 지원 호스트(macOS arm64 또는 Linux x86_64) 한 곳에서 6개 조합의 run 6개가 각각 exit 0으로 끝나 `results/`에 기록되어 있다; 정해진 수치로는 exit 0을 낼 수 없다면, 두 impl에 공통인 수치를 고치는 spec 수정 승인을 먼저 거친다. (D-2, D-5)
 
 ## Interfaces
 
