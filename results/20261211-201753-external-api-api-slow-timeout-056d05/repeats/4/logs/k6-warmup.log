@@ -1,0 +1,24 @@
+ Container chaos-30fd14-r4-k6-run-9af2bc2a9270 Creating 
+ Container chaos-30fd14-r4-k6-run-9af2bc2a9270 Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=4.57ms med=296.02ms p(99)=342.56ms max=403.15ms
+      { expected_response:true }...: min=4.57ms med=99.28ms  p(99)=299.31ms max=310ms   
+    http_req_failed................: 48.20% 723 out of 1500
+    http_reqs......................: 1500   49.803182/s
+
+    EXECUTION
+    iteration_duration.............: min=5.17ms med=296.64ms p(99)=343.26ms max=403.94ms
+    iterations.....................: 1500   49.803182/s
+    vus............................: 2      min=1           max=17 
+    vus_max........................: 900    min=900         max=900
+
+    NETWORK
+    data_received..................: 451 kB 15 kB/s
+    data_sent......................: 350 kB 12 kB/s
+
+
+

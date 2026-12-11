@@ -1,0 +1,24 @@
+ Container chaos-30fd14-r2-k6-run-1c558c72e52e Creating 
+ Container chaos-30fd14-r2-k6-run-1c558c72e52e Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=4.96ms med=301.87ms p(99)=367.24ms max=425.93ms
+      { expected_response:true }...: min=4.96ms med=136.51ms p(99)=304.84ms max=329.62ms
+    http_req_failed................: 63.46% 952 out of 1500
+    http_reqs......................: 1500   49.824388/s
+
+    EXECUTION
+    iteration_duration.............: min=5.92ms med=302.7ms  p(99)=368.14ms max=427.13ms
+    iterations.....................: 1500   49.824388/s
+    vus............................: 11     min=5           max=15 
+    vus_max........................: 900    min=900         max=900
+
+    NETWORK
+    data_received..................: 464 kB 15 kB/s
+    data_sent......................: 350 kB 12 kB/s
+
+
+

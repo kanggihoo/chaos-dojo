@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "n": 5,
+  "verdicts": {
+    "completion": {
+      "value": "incomplete",
+      "reasons": [
+        "run stopped: KeyboardInterrupt"
+      ]
+    },
+    "validity": {
+      "value": "unknown",
+      "reasons": [
+        "repeat is incomplete"
+      ]
+    },
+    "correctness": {
+      "value": "unknown",
+      "reasons": [
+        "repeat is incomplete"
+      ]
+    },
+    "slo": {
+      "value": "unknown",
+      "reasons": [
+        "repeat is incomplete"
+      ]
+    }
+  },
+  "phases": [
+    {
+      "name": "prepare",
+      "timeout_s": 300,
+      "start": "2026-12-11T20:31:51.748Z",
+      "end": "2026-12-11T20:32:18.040Z"
+    },
+    {
+      "name": "warmup",
+      "timeout_s": 60,
+      "start": "2026-12-11T20:32:18.040Z",
+      "end": "2026-12-11T20:32:50.091Z"
+    },
+    {
+      "name": "measured",
+      "timeout_s": 160,
+      "start": "2026-12-11T20:32:50.091Z",
+      "end": "2026-12-11T20:34:12.244Z"
+    }
+  ],
+  "faults": [
+    {
+      "seq": 12,
+      "kind": "fault-apply",
+      "at": "2026-12-11T20:33:30.751Z",
+      "target": "lookup",
+      "action": "latency",
+      "value_ms": 2000,
+      "planned_ms": 1797021210690.1,
+      "dispatched_ms": 1797021210690.176,
+      "confirmed_ms": 1797021210751.5227,
+      "result": "ok"
+    },
+    {
+      "seq": 13,
+      "kind": "fault-remove",
+      "at": "2026-12-11T20:34:10.835Z",
+      "target": "lookup",
+      "action": "latency",
+      "value_ms": 2000,
+      "planned_ms": 1797021250690.1,
+      "dispatched_ms": 1797021250690.1887,
+      "confirmed_ms": 1797021250835.838,
+      "result": "ok"
+    }
+  ],
+  "compose_sha256": "a6c58761fb585d8375a3462b19ac7a21b8d2759c1129cb3fae9a9a90763b472e",
+  "clock_start": {
+    "offset_ms": 12.9,
+    "rtt_ms": 39.5
+  },
+  "scrape_targets": [
+    {
+      "job": "prometheus.scrape.app",
+      "network": "chaos-30fd14-run",
+      "port": 8081,
+      "path": "/actuator/prometheus"
+    }
+  ],
+  "topology": {
+    "toxiproxy_version": "2.12.0",
+    "api_listen": "127.0.0.1:8474",
+    "proxies": {
+      "db": {
+        "name": "db",
+        "listen": "[::]:20000",
+        "upstream": "db:5432",
+        "enabled": true,
+        "toxics": 0
+      },
+      "lookup": {
+        "name": "lookup",
+        "listen": "[::]:20001",
+        "upstream": "lookup:8080",
+        "enabled": true,
+        "toxics": 0
+      }
+    },
+    "api_isolation": {
+      "probed": [
+        "toxiproxy",
+        "172.19.0.2",
+        "172.20.0.2"
+      ],
+      "port": 8474,
+      "control_ok": {
+        "app": true,
+        "k6": true
+      },
+      "reachable": []
+    }
+  },
+  "app": {
+    "image_id": "sha256:1d2091c8a04f445cc65ac2446f184c3a2704c8769d49d153bf4bb202198f84b3",
+    "resolved": {
+      "chaos.impl": "timeout",
+      "chaos.lookup.response-timeout-ms": "300",
+      "chaos.lookup.deadline-ms": "300",
+      "chaos.lookup.connect-timeout-ms": "1000",
+      "chaos.lookup.pool-max": "50",
+      "chaos.lookup.acquire-timeout-ms": "2000",
+      "server.tomcat.threads.max": "50",
+      "server.tomcat.accept-count": "100",
+      "server.tomcat.max-connections": "200",
+      "spring.datasource.hikari.maximum-pool-size": "10",
+      "spring.datasource.hikari.connection-timeout": "5000",
+      "spring.threads.virtual.enabled": "false",
+      "management.server.port": "8081",
+      "chaos.management.threads": "4",
+      "management.tracing.sampling.probability": "1.0",
+      "management.otlp.metrics.export.enabled": "false",
+      "java.version": "21.0.13",
+      "tomcat.version": "11.0.27.0",
+      "actual.business.max-threads": 50,
+      "actual.business.accept-count": 100,
+      "actual.business.max-connections": 200
+    }
+  },
+  "log_truncation": {}
+}

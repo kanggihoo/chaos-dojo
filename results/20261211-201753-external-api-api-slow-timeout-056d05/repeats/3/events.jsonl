@@ -1,0 +1,24 @@
+{"seq": 1, "kind": "phase-start", "at": "2026-12-11T20:25:27.867Z", "phase": "prepare", "timeout_s": 300}
+{"seq": 2, "kind": "first-scrape-ok", "at": "2026-12-11T20:25:49.005Z"}
+{"seq": 3, "kind": "phase-end", "at": "2026-12-11T20:25:53.958Z", "phase": "prepare"}
+{"seq": 4, "kind": "phase-start", "at": "2026-12-11T20:25:53.959Z", "phase": "warmup", "timeout_s": 60}
+{"seq": 5, "kind": "quiescence", "at": "2026-12-11T20:26:26.190Z", "cohorts": ["warmup"], "ok": true}
+{"seq": 6, "kind": "orders-cleared", "at": "2026-12-11T20:26:26.200Z"}
+{"seq": 7, "kind": "journal-cleared", "at": "2026-12-11T20:26:26.204Z"}
+{"seq": 8, "kind": "boundary", "at": "2026-12-11T20:26:26.204Z", "at_ms": 1797020786204.482}
+{"seq": 9, "kind": "phase-end", "at": "2026-12-11T20:26:26.204Z", "phase": "warmup"}
+{"seq": 10, "kind": "phase-start", "at": "2026-12-11T20:26:26.204Z", "phase": "measured", "timeout_s": 160}
+{"seq": 11, "kind": "t0", "at": "2026-12-11T20:26:26.848Z", "engine_ms": 1797020786841, "host_ms": 1797020786827.8}
+{"seq": 12, "kind": "fault-apply", "at": "2026-12-11T20:27:06.914Z", "target": "lookup", "action": "latency", "value_ms": 2000, "planned_ms": 1797020826827.8, "dispatched_ms": 1797020826827.8784, "confirmed_ms": 1797020826914.9893, "result": "ok"}
+{"seq": 13, "kind": "fault-remove", "at": "2026-12-11T20:27:47.007Z", "target": "lookup", "action": "latency", "value_ms": 2000, "planned_ms": 1797020866827.8, "dispatched_ms": 1797020866827.8794, "confirmed_ms": 1797020867007.0408, "result": "ok"}
+{"seq": 14, "kind": "measured-end", "at": "2026-12-11T20:28:26.868Z", "host_ms": 1797020906862.0994}
+{"seq": 15, "kind": "phase-end", "at": "2026-12-11T20:28:26.868Z", "phase": "measured"}
+{"seq": 16, "kind": "phase-start", "at": "2026-12-11T20:28:26.868Z", "phase": "recovery", "timeout_s": 70}
+{"seq": 17, "kind": "phase-end", "at": "2026-12-11T20:28:27.269Z", "phase": "recovery"}
+{"seq": 18, "kind": "phase-start", "at": "2026-12-11T20:28:27.269Z", "phase": "convergence", "timeout_s": null}
+{"seq": 19, "kind": "phase-end", "at": "2026-12-11T20:28:27.269Z", "phase": "convergence"}
+{"seq": 20, "kind": "phase-start", "at": "2026-12-11T20:28:27.269Z", "phase": "collect", "timeout_s": 180}
+{"seq": 21, "kind": "phase-end", "at": "2026-12-11T20:28:37.440Z", "phase": "collect"}
+{"seq": 22, "kind": "phase-start", "at": "2026-12-11T20:28:37.440Z", "phase": "cleanup", "timeout_s": 120}
+{"seq": 23, "kind": "cleanup", "at": "2026-12-11T20:28:38.636Z", "left": []}
+{"seq": 24, "kind": "phase-end", "at": "2026-12-11T20:28:38.636Z", "phase": "cleanup"}

@@ -1,0 +1,24 @@
+ Container chaos-30fd14-r1-k6-run-6649f6ed322b Creating 
+ Container chaos-30fd14-r1-k6-run-6649f6ed322b Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=4.49ms med=301.57ms p(99)=353.19ms max=380.85ms
+      { expected_response:true }...: min=4.49ms med=119.95ms p(99)=301.4ms  max=304.06ms
+    http_req_failed................: 52.40% 786 out of 1500
+    http_reqs......................: 1500   49.701664/s
+
+    EXECUTION
+    iteration_duration.............: min=5.05ms med=302.29ms p(99)=353.94ms max=381.65ms
+    iterations.....................: 1500   49.701664/s
+    vus............................: 15     min=5           max=17 
+    vus_max........................: 900    min=900         max=900
+
+    NETWORK
+    data_received..................: 454 kB 15 kB/s
+    data_sent......................: 350 kB 12 kB/s
+
+
+

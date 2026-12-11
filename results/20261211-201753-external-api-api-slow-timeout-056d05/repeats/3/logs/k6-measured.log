@@ -1,0 +1,24 @@
+ Container chaos-30fd14-r3-k6-run-a032b5c72d70 Creating 
+ Container chaos-30fd14-r3-k6-run-a032b5c72d70 Created 
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: min=2.83ms med=4.56ms p(99)=301.92ms max=384.94ms
+      { expected_response:true }...: min=2.83ms med=3.84ms p(99)=224.5ms  max=303.98ms
+    http_req_failed................: 34.50% 2073 out of 6007
+    http_reqs......................: 6007   50.057624/s
+
+    EXECUTION
+    iteration_duration.............: min=3.36ms med=5.49ms p(99)=302.79ms max=7s      
+    iterations.....................: 6001   50.007625/s
+    vus............................: 0      min=0            max=17 
+    vus_max........................: 901    min=901          max=901
+
+    NETWORK
+    data_received..................: 1.8 MB 15 kB/s
+    data_sent......................: 1.4 MB 12 kB/s
+
+
+
