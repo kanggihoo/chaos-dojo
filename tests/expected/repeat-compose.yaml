@@ -8,8 +8,8 @@ services:
       chaos-lab.repeat: '1'
     networks:
     - deps
-    cpus: '0.5'
-    mem_limit: 512m
+    cpus: '0.3'
+    mem_limit: 256m
     ports:
     - 127.0.0.1::5432
     logging:
@@ -40,8 +40,8 @@ services:
       chaos-lab.repeat: '1'
     networks:
     - deps
-    cpus: '0.25'
-    mem_limit: 384m
+    cpus: '0.5'
+    mem_limit: 640m
     ports:
     - 127.0.0.1::8080
     logging:
@@ -71,7 +71,7 @@ services:
     networks:
     - deps
     - app
-    cpus: '0.25'
+    cpus: '0.2'
     mem_limit: 128m
     logging:
       driver: json-file

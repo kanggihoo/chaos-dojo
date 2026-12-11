@@ -1,7 +1,7 @@
 contract_version: 1
 id: timeout
 problem: external-api
-description: lookup 전체 호출을 300 ms 기한으로 끊는다
+description: 외부 상품 API 호출에 전체 300ms 타임아웃 적용
 image: {build: ../../app}
 ports: {business: 8080, management: 8081}
 readiness_path: /actuator/health/readiness

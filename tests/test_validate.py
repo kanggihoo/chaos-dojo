@@ -85,7 +85,7 @@ CASES = [
     ("unknown dep reference", (IMPL, "${chaos.dep.db.user}", "${chaos.dep.cache.user}"), None, "unknown dependency"),
     ("fault target", (SCEN, "target: lookup", "target: cache"), None, "not a dependency"),
     ("proxy bypass", (IMPL, "http://${chaos.dep.lookup.host}:${chaos.dep.lookup.port}", "http://lookup:8080"), None, "bypasses Toxiproxy"),
-    ("budget cap", (PROB, "budget: {cpus: 0.5, memory_mib: 512}", "budget: {cpus: 0.9, memory_mib: 512}"), None, "exceed the cap"),
+    ("budget cap", (PROB, "budget: {cpus: 0.3, memory_mib: 256}", "budget: {cpus: 0.9, memory_mib: 256}"), None, "exceed the cap"),
     ("openapi error", (P / "lookup-openapi.yaml", "openapi: 3.1.0", "openapi: 9.9.9"), None, "OpenAPI error"),
     ("stub contract", (P / "stubs/products.json", '"price": 1500', '"price": "1500"'), None, "violates the contract"),
     ("stub path", (P / "stubs/products.json", '"/products/p-001"', '"/items/p-001"'), None, "not in the OpenAPI"),

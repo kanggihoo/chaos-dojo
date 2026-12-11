@@ -6,17 +6,17 @@ dependencies:
   - name: db
     kind: postgres
     image: postgres:17@sha256:31ba9c94a03ada9988f2bb493a22a75eef3a185884533e5cdbcd498ea835b08f
-    budget: {cpus: 0.5, memory_mib: 512}
+    budget: {cpus: 0.3, memory_mib: 256}
     port: 5432
     schema: schema.sql
   - name: lookup
     kind: http-fake
     image: wiremock/wiremock:3.13.1@sha256:d61e7720f89483fdef5366843b58d1dfd06bcce5828179c9f2f54de5c28354b0
-    budget: {cpus: 0.25, memory_mib: 384}
+    budget: {cpus: 0.5, memory_mib: 640}
     port: 8080
     openapi: lookup-openapi.yaml
     stubs: stubs
-proxy_budget: {cpus: 0.25, memory_mib: 128}
+proxy_budget: {cpus: 0.2, memory_mib: 128}
 required_metrics:
   - http_server_requests_seconds_count
   - http_client_requests_seconds_count

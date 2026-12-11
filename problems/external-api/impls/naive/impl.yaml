@@ -1,7 +1,7 @@
 contract_version: 1
 id: naive
 problem: external-api
-description: lookup 응답을 최대 10초까지 기다린다
+description: 별도 타임아웃 대응 없음 (외부 API 응답 최대 10초 대기)
 image: {build: ../../app}
 ports: {business: 8080, management: 8081}
 readiness_path: /actuator/health/readiness
