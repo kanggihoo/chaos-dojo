@@ -79,10 +79,11 @@ uv run pytest -m e2e           # results/에 기록된 run 점검
 8. Linux 네이티브 Docker에서 k6 컨테이너(UID 12345)가 host 775 권한의 `repeats/<n>/k6`에 summary를 쓰지 못함 → `(rd / "k6").chmod(0o777)`.
 9. `docker stats`가 컨테이너 기동/종료 시 `CPUPerc`에 `"--"`를 내보내 수집 스레드가 종료됨 → 비숫자 `CPUPerc` 건너뛰기.
 
-## 남은 일
+## 상태 및 다음 후보
 
-spec 수용 기준 **43개 중 43개 모두 체크 완료** (`AC-34` 포함 `minipc` live Grafana API로 검증 완료).
+`experiment-harness` 1차 구현 및 spec 수용 기준 **43개 중 43개 검증 완료** (`minipc` 6개 조합 완주 + `e2e` 40 passed + `AC-34` live Grafana 확인).
 
-이어서 할 순서:
-
-1. `node ~/.claude/skills/wf-artifacts/check.mjs implement experiment-harness` 통과 → Codex 리뷰(wf-review) → `/wf-report experiment-harness`.
+다음으로 이어갈 수 있는 후보:
+- HTML 리포트(`chaos/report.py`) UI 가독성·비교 시각화 개선
+- `external-api` 추가 impl 구현 (`circuit breaker`, `bulkhead`, `retry`, `cache fallback` 중 택1)
+- 다음 problem 시작: [PLAN.md](PLAN.md)의 동시성 재고 경합 실험
