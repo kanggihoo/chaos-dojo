@@ -582,13 +582,6 @@ def _render_kpi_section(data, analysis):
             meta_bits.append(f'<span class="status-txt bad">비정상 종료 (exit {r["exit_code"]})</span>')
         else:
             meta_bits.append(f'<span class="status-txt ok">{agg.get("valid", 0)}/{agg.get("planned", 5)}회 유효</span>')
-        if r["identity"].get("harness", {}).get("dirty"):
-            meta_bits.append(
-                '<span class="status-txt warn" data-help="실험 실행 당시 git에 커밋되지 않은 수정 파일이 작업 폴더에 남아 있었습니다" '
-                'style="cursor:help;text-decoration:underline dotted">미커밋 변경 (dirty)</span>'
-            )
-        if r["identity"].get("app_dirty"):
-            meta_bits.append('<span class="status-txt warn">app build dirty</span>')
 
         out.append(
             f'<div class="impl-header">'
@@ -1089,8 +1082,9 @@ JS = r"""
     document.querySelectorAll(".latmode-btn").forEach(b => b.classList.toggle("active", b.dataset.latmode === state.latmode));
     const note = document.getElementById("view-status-note");
     if (note) {
+      const repsDesc = DATA.runs.map(r => `${r.impl} ${r.representative_repeat || 1}회차`).join(", ");
       note.textContent = state.view === "median"
-        ? `현재: 5회 반복 중앙값 표시 중 · 아래 시계열 차트는 대표 회차(${state.rep}회차) 기준`
+        ? `현재: 5회 중앙값 · 아래 시계열은 각 구현의 중앙값 회차(${repsDesc}) 기준`
         : `현재: ${state.view}회차 단일 실행 결과와 시계열 차트를 표시 중`;
     }
   }
@@ -1277,7 +1271,8 @@ JS = r"""
       dot.className = "impl-dot"; dot.style.background = COLORS[rIdx % COLORS.length];
       hd.appendChild(dot);
       const nm = document.createElement("b");
-      nm.textContent = `${run.impl}` + (rep ? ` (${rep.n}회차)` : "");
+      const repTag = rep ? (state.view === "median" ? ` (중앙값 · ${rep.n}회차)` : ` (${rep.n}회차)`) : "";
+      nm.textContent = `${run.impl}${repTag}`;
       hd.appendChild(nm);
       card.appendChild(hd);
 
@@ -1390,7 +1385,8 @@ JS = r"""
       dot.className = "impl-dot"; dot.style.background = COLORS[rIdx % COLORS.length];
       hd.appendChild(dot);
       const nm = document.createElement("b");
-      nm.textContent = `${run.impl}` + (rep ? ` (${rep.n}회차)` : "") + " — 스레드 · DB 풀 · CPU";
+      const repTag = rep ? (state.view === "median" ? ` (중앙값 · ${rep.n}회차)` : ` (${rep.n}회차)`) : "";
+      nm.textContent = `${run.impl}${repTag} — 스레드 · DB 풀 · CPU`;
       hd.appendChild(nm);
       card.appendChild(hd);
 

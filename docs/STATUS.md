@@ -81,9 +81,11 @@ uv run pytest -m e2e           # results/에 기록된 run 점검
 
 ## 상태 및 다음 후보
 
-`experiment-harness` 1차 구현 및 spec 수용 기준 **43개 중 43개 검증 완료** (`minipc` 6개 조합 완주 + `e2e` 40 passed + `AC-34` live Grafana 확인).
+- `experiment-harness` 수용 기준 **43/43 검증 완료** (`minipc` 6개 조합 완주 + `e2e` 통과 + `AC-34` live Grafana 확인).
+- `report-pipeline` 구현 완료 (`results/ → report-data.json → 단일 HTML/SVG` + `--json --compact` / `--analysis` 합성, 스키마 2종, [docs/templates/report-analysis.md](templates/report-analysis.md)).
+- `external-api/problem.yaml` 의존성 자원 재배분 완료: WireMock(`lookup`) 메모리·CPU 상한 도달로 인한 정상 구간 스파이크를 줄이기 위해 `db(0.3/256)` · `toxiproxy(0.2/128)` · `lookup(0.5/640)`으로 조정.
 
-다음으로 이어갈 수 있는 후보:
-- HTML 리포트(`chaos/report.py`) UI 가독성·비교 시각화 개선
-- `external-api` 추가 impl 구현 (`circuit breaker`, `bulkhead`, `retry`, `cache fallback` 중 택1)
-- 다음 problem 시작: [PLAN.md](PLAN.md)의 동시성 재고 경합 실험
+다음 작업:
+1. **`minipc` 복구 후 새 기준선 6개 조합 재실행**: `git pull` 후 재배분된 `problem.yaml` 기준으로 `external-api` 6개 조합을 다시 돌려 깨끗한 기준 `results/` 확보 → 비교 리포트 3종 + `analysis.json` 작성.
+2. `external-api` 추가 impl 구현 (`circuit breaker`, `bulkhead`, `retry`, `cache fallback` 중 택1).
+3. 다음 problem 시작: [PLAN.md](PLAN.md)의 동시성 재고 경합 실험.
